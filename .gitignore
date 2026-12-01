@@ -1,0 +1,24 @@
+node_modules
+dist
+dist-openwec
+.DS_Store
+scripts/.cache
+.env
+.env.*
+*.local
+*.log
+coverage
+test-results
+playwright-report
+e2e-results
+
+# APEX cloud server database (never commit user data)
+server/data/
+*.db
+*.db-wal
+*.db-shm
+
+# FastF1 environment and cache (provider data is not committed)
+scripts/fastf1/.venv/
+scripts/fastf1/.cache/
+__pycache__/

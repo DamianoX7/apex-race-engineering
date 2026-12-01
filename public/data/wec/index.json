@@ -1,0 +1,17 @@
+{
+ "generatedAt": "2026-11-18T17:21:00.328Z",
+ "seasons": [
+  {
+   "season": 2024,
+   "file": "2024.json"
+  },
+  {
+   "season": 2025,
+   "file": "2025.json"
+  },
+  {
+   "season": 2026,
+   "file": "2026.json"
+  }
+ ]
+}

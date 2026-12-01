@@ -1,0 +1,1397 @@
+[
+ {
+  "id": "run-20261119142933",
+  "date": "2026-11-19T14:29:33.919Z",
+  "commit": "0927c65",
+  "appVersion": "0.6.0",
+  "kind": "implementation-tests",
+  "command": "node --test --test-reporter=./scripts/test-reporter.mjs \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" \"server/**/*.test.ts\"",
+  "environment": "Node v26.13.0 on darwin",
+  "dataset": "Synthetic fixtures defined in the test files at this commit; no real data",
+  "totals": {
+   "passed": 135,
+   "failed": 0,
+   "skipped": 0
+  },
+  "models": {
+   "f1-strategy": {
+    "version": "2.1.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-strategy": {
+    "version": "2.0.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "tyre-degradation": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/tyreModels.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "lap-statistics": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/stats.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "clean-laps-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/f1/laps.test.ts"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-alignment": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/telemetry.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-stints": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/timing.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-timing-parser": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/csv.test.ts",
+     "src/analysis/validation.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "source-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/compare.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "corner-analysis": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/corners.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "driver-style": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts"
+    ],
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "performance-index": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts",
+     "src/analysis/runners.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "historical-performance": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/history.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "race-event-frequency": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/eventFrequency.test.ts"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-quality": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/telemetryQuality.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   }
+  }
+ },
+ {
+  "id": "run-20261119143348",
+  "date": "2026-11-19T14:33:48.957Z",
+  "commit": "268282d",
+  "appVersion": "0.6.0",
+  "kind": "implementation-tests",
+  "command": "node --test --test-reporter=./scripts/test-reporter.mjs \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" \"server/**/*.test.ts\"",
+  "environment": "Node v26.13.0 on darwin",
+  "dataset": "Synthetic fixtures defined in the test files at this commit; no real data",
+  "totals": {
+   "passed": 135,
+   "failed": 0,
+   "skipped": 0
+  },
+  "models": {
+   "f1-strategy": {
+    "version": "2.1.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-strategy": {
+    "version": "2.0.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "tyre-degradation": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/tyreModels.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "lap-statistics": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/stats.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "clean-laps-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/f1/laps.test.ts"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-alignment": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/telemetry.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-stints": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/timing.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "pit-stops-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/pitStops.test.ts"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-timing-parser": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/csv.test.ts",
+     "src/analysis/validation.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "source-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/compare.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "corner-analysis": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/corners.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "driver-style": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts"
+    ],
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "performance-index": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts",
+     "src/analysis/runners.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "historical-performance": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/history.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "race-event-frequency": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/eventFrequency.test.ts"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-quality": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/telemetryQuality.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   }
+  }
+ },
+ {
+  "id": "run-20261119192619",
+  "date": "2026-11-19T19:26:19.582Z",
+  "commit": "7adc667",
+  "appVersion": "0.7.0",
+  "kind": "implementation-tests",
+  "command": "node --test --test-reporter=./scripts/test-reporter.mjs \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" \"server/**/*.test.ts\"",
+  "environment": "Node v26.13.0 on darwin",
+  "dataset": "Synthetic fixtures defined in the test files at this commit; no real data",
+  "totals": {
+   "passed": 166,
+   "failed": 0,
+   "skipped": 0
+  },
+  "models": {
+   "f1-strategy": {
+    "version": "2.1.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-strategy": {
+    "version": "2.0.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "tyre-degradation": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/tyreModels.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "lap-statistics": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/stats.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "clean-laps-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/f1/laps.test.ts"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-alignment": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/telemetry.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-stints": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/timing.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "pit-stops-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/pitStops.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-timing-parser": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/csv.test.ts",
+     "src/analysis/validation.test.ts",
+     "scripts/validate-wec-file.test.ts"
+    ],
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "source-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/compare.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "provider-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/providerCompare.test.ts",
+     "scripts/fastf1/test_export.py"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "corner-analysis": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/corners.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "driver-style": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts"
+    ],
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "performance-index": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts",
+     "src/analysis/runners.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "historical-performance": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/history.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "race-event-frequency": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/eventFrequency.test.ts"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-quality": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/telemetryQuality.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   }
+  }
+ },
+ {
+  "id": "run-20261119193733",
+  "date": "2026-11-19T19:37:33.286Z",
+  "commit": "c0c2963",
+  "appVersion": "0.7.0",
+  "kind": "implementation-tests",
+  "command": "node --test --test-reporter=./scripts/test-reporter.mjs \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" \"server/**/*.test.ts\"",
+  "environment": "Node v26.13.0 on darwin",
+  "dataset": "Synthetic fixtures defined in the test files at this commit; no real data",
+  "totals": {
+   "passed": 167,
+   "failed": 0,
+   "skipped": 0
+  },
+  "models": {
+   "f1-strategy": {
+    "version": "2.1.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-strategy": {
+    "version": "2.0.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "tyre-degradation": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/tyreModels.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "lap-statistics": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/stats.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "clean-laps-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/f1/laps.test.ts"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-alignment": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/telemetry.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-stints": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/timing.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "pit-stops-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/pitStops.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-timing-parser": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/csv.test.ts",
+     "src/analysis/validation.test.ts",
+     "scripts/validate-wec-file.test.ts"
+    ],
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "source-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/compare.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "provider-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/providerCompare.test.ts",
+     "scripts/fastf1/test_export.py"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "corner-analysis": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/corners.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "driver-style": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts"
+    ],
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "performance-index": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts",
+     "src/analysis/runners.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "historical-performance": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/history.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "race-event-frequency": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/eventFrequency.test.ts"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-quality": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/telemetryQuality.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   }
+  }
+ },
+ {
+  "id": "run-20261120040233",
+  "date": "2026-11-20T04:02:33.806Z",
+  "commit": "e8ba786",
+  "appVersion": "0.8.0",
+  "kind": "implementation-tests",
+  "command": "node --test --test-reporter=./scripts/test-reporter.mjs \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" \"server/**/*.test.ts\"",
+  "environment": "Node v26.13.0 on darwin",
+  "dataset": "Synthetic fixtures defined in the test files at this commit; no real data",
+  "totals": {
+   "passed": 196,
+   "failed": 0,
+   "skipped": 0
+  },
+  "models": {
+   "f1-strategy": {
+    "version": "2.1.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-strategy": {
+    "version": "2.0.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "tyre-degradation": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/tyreModels.test.ts",
+     "src/analysis/realValidation.test.ts",
+     "src/analysis/tyres.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "lap-statistics": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/stats.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "clean-laps-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/f1/laps.test.ts"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-alignment": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/telemetry.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-stints": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/timing.test.ts",
+     "src/data/wec/openwec.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "pit-stops-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/pitStops.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-timing-parser": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/csv.test.ts",
+     "src/analysis/validation.test.ts",
+     "scripts/validate-wec-file.test.ts"
+    ],
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "source-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/compare.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "provider-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/providerCompare.test.ts",
+     "scripts/fastf1/test_export.py"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "openwec-adapter": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/openwec.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-race-analysis": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/openwec.test.ts"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "corner-analysis": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/corners.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "driver-style": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts"
+    ],
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "performance-index": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts",
+     "src/analysis/runners.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "historical-performance": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/history.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "race-event-frequency": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/eventFrequency.test.ts"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-quality": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/telemetryQuality.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   }
+  }
+ },
+ {
+  "id": "run-20261122071204",
+  "date": "2026-11-22T07:12:04.218Z",
+  "commit": "30d6a3c",
+  "appVersion": "0.9.0",
+  "kind": "implementation-tests",
+  "command": "node --test --test-reporter=./scripts/test-reporter.mjs \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" \"server/**/*.test.ts\"",
+  "environment": "Node v26.13.0 on darwin",
+  "dataset": "Synthetic fixtures defined in the test files at this commit; no real data",
+  "totals": {
+   "passed": 225,
+   "failed": 0,
+   "skipped": 0
+  },
+  "models": {
+   "f1-strategy": {
+    "version": "2.1.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-strategy": {
+    "version": "2.0.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "tyre-degradation": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/tyreModels.test.ts",
+     "src/analysis/realValidation.test.ts",
+     "src/analysis/tyres.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "lap-statistics": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/stats.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "clean-laps-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/f1/laps.test.ts"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-alignment": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/telemetry.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-stints": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/timing.test.ts",
+     "src/data/wec/openwec.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "pit-stops-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/pitStops.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-timing-parser": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/csv.test.ts",
+     "src/analysis/validation.test.ts",
+     "scripts/validate-wec-file.test.ts"
+    ],
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "source-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/compare.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "provider-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/providerCompare.test.ts",
+     "scripts/fastf1/test_export.py"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "openwec-adapter": {
+    "version": "1.1.0",
+    "files": [
+     "src/data/wec/openwec.test.ts",
+     "scripts/openwec-investigation.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-race-analysis": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/openwec.test.ts"
+    ],
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "corner-analysis": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/corners.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "driver-style": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts"
+    ],
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "performance-index": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts",
+     "src/analysis/runners.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "historical-performance": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/history.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "race-event-frequency": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/eventFrequency.test.ts"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-quality": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/telemetryQuality.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   }
+  }
+ },
+ {
+  "id": "run-20261122112719",
+  "date": "2026-11-22T11:27:19.656Z",
+  "commit": "57d69c3",
+  "appVersion": "1.0.0",
+  "kind": "implementation-tests",
+  "command": "node --test --test-reporter=./scripts/test-reporter.mjs \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" \"server/**/*.test.ts\"",
+  "environment": "Node v26.13.0 on darwin",
+  "dataset": "Synthetic fixtures defined in the test files at this commit; no real data",
+  "totals": {
+   "passed": 220,
+   "failed": 0,
+   "skipped": 0
+  },
+  "models": {
+   "f1-strategy": {
+    "version": "2.1.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-strategy": {
+    "version": "2.0.0",
+    "files": [
+     "src/lib/strategy.test.ts"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "tyre-degradation": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/tyreModels.test.ts",
+     "src/analysis/realValidation.test.ts",
+     "src/analysis/tyres.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "lap-statistics": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/stats.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "clean-laps-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/f1/laps.test.ts"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-alignment": {
+    "version": "1.0.0",
+    "files": [
+     "src/lib/telemetry.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-stints": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/timing.test.ts",
+     "src/data/wec/openwec.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "pit-stops-f1": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/pitStops.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-timing-parser": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/csv.test.ts",
+     "src/analysis/validation.test.ts",
+     "scripts/validate-wec-file.test.ts"
+    ],
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "source-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/compare.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "provider-comparison": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/providerCompare.test.ts",
+     "scripts/fastf1/test_export.py"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "openwec-adapter": {
+    "version": "1.1.0",
+    "files": [
+     "src/data/wec/openwec.test.ts"
+    ],
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "wec-race-analysis": {
+    "version": "1.0.0",
+    "files": [
+     "src/data/wec/openwec.test.ts"
+    ],
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "corner-analysis": {
+    "version": "1.1.0",
+    "files": [
+     "src/analysis/corners.test.ts",
+     "src/analysis/realValidation.test.ts"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "driver-style": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts"
+    ],
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "performance-index": {
+    "version": "2.0.0",
+    "files": [
+     "src/analysis/perfIndex.test.ts",
+     "src/analysis/runners.test.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "historical-performance": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/history.test.ts"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "race-event-frequency": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/eventFrequency.test.ts"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   },
+   "telemetry-quality": {
+    "version": "1.0.0",
+    "files": [
+     "src/analysis/telemetryQuality.test.ts"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "failedChecks": []
+   }
+  }
+ }
+]

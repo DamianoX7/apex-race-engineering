@@ -1,0 +1,1883 @@
+{
+ "format": "apex-fastf1-export",
+ "formatVersion": 1,
+ "synthetic": true,
+ "provider": {
+  "name": "FastF1",
+  "version": "3.9.2",
+  "upstream": "Formula 1 live timing (livetiming.formula1.com), read by FastF1",
+  "official": false
+ },
+ "retrievedAt": "2026-11-20T00:00:00.000Z",
+ "session": {
+  "year": 2026,
+  "event": "Synthetic Grand Prix",
+  "round": 99,
+  "name": "Race",
+  "date": "2026-11-08T17:00:00.000Z",
+  "location": "Testville",
+  "country": "Nowhere"
+ },
+ "coverage": {
+  "laps": true,
+  "telemetry": true,
+  "weather": true,
+  "results": true,
+  "trackStatus": true,
+  "raceControl": true
+ },
+ "notes": [],
+ "laps": [
+  {
+   "driver": "VER",
+   "number": 1,
+   "lap": 1,
+   "start": "2026-11-08T17:00:00.000Z",
+   "lapTime": 90.0,
+   "s1": 30.0,
+   "s2": 30.0,
+   "s3": 30.0,
+   "i1": 301.0,
+   "i2": 280.0,
+   "fl": 290.0,
+   "st": 319.0,
+   "compound": "SOFT",
+   "tyreLife": 1.0,
+   "stint": 1.0,
+   "pitIn": false,
+   "pitOut": true,
+   "trackStatus": "1",
+   "deleted": false,
+   "accurate": false
+  },
+  {
+   "driver": "VER",
+   "number": 1,
+   "lap": 2,
+   "start": "2026-11-08T17:01:30.000Z",
+   "lapTime": 89.5,
+   "s1": 29.8,
+   "s2": 29.9,
+   "s3": 29.8,
+   "i1": 302.0,
+   "i2": 280.0,
+   "fl": 290.0,
+   "st": 318.0,
+   "compound": "SOFT",
+   "tyreLife": 2.0,
+   "stint": 1.0,
+   "pitIn": false,
+   "pitOut": false,
+   "trackStatus": "1",
+   "deleted": false,
+   "accurate": true
+  },
+  {
+   "driver": "VER",
+   "number": 1,
+   "lap": 3,
+   "start": "2026-11-08T17:02:59.500Z",
+   "lapTime": null,
+   "s1": 30.1,
+   "s2": null,
+   "s3": null,
+   "i1": 303.0,
+   "i2": 280.0,
+   "fl": 290.0,
+   "st": 317.0,
+   "compound": "SOFT",
+   "tyreLife": 3.0,
+   "stint": 1.0,
+   "pitIn": true,
+   "pitOut": false,
+   "trackStatus": "4",
+   "deleted": false,
+   "accurate": false
+  },
+  {
+   "driver": "NOR",
+   "number": 4,
+   "lap": 1,
+   "start": "2026-11-08T17:00:00.500Z",
+   "lapTime": 90.4,
+   "s1": 30.1,
+   "s2": 30.2,
+   "s3": 30.1,
+   "i1": 301.0,
+   "i2": 280.0,
+   "fl": 290.0,
+   "st": 319.0,
+   "compound": "MEDIUM",
+   "tyreLife": 4.0,
+   "stint": 1.0,
+   "pitIn": false,
+   "pitOut": true,
+   "trackStatus": "1",
+   "deleted": false,
+   "accurate": false
+  },
+  {
+   "driver": "NOR",
+   "number": 4,
+   "lap": 2,
+   "start": "2026-11-08T17:01:30.900Z",
+   "lapTime": 89.7,
+   "s1": 29.9,
+   "s2": 29.9,
+   "s3": 29.9,
+   "i1": 302.0,
+   "i2": 280.0,
+   "fl": 290.0,
+   "st": 318.0,
+   "compound": "MEDIUM",
+   "tyreLife": 5.0,
+   "stint": 1.0,
+   "pitIn": false,
+   "pitOut": false,
+   "trackStatus": "1",
+   "deleted": false,
+   "accurate": true
+  },
+  {
+   "driver": "NOR",
+   "number": 4,
+   "lap": 3,
+   "start": "2026-11-08T17:03:00.600Z",
+   "lapTime": 90.1,
+   "s1": 30.0,
+   "s2": 30.0,
+   "s3": 30.1,
+   "i1": 303.0,
+   "i2": 280.0,
+   "fl": 290.0,
+   "st": 317.0,
+   "compound": "MEDIUM",
+   "tyreLife": 6.0,
+   "stint": 1.0,
+   "pitIn": false,
+   "pitOut": false,
+   "trackStatus": "4",
+   "deleted": false,
+   "accurate": true
+  }
+ ],
+ "telemetry": [
+  {
+   "number": 1,
+   "lap": 2,
+   "samples": [
+    {
+     "date": "2026-11-08T17:01:30.000Z",
+     "speed": 202.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:31.000Z",
+     "speed": 203.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:32.000Z",
+     "speed": 204.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:33.000Z",
+     "speed": 205.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:34.000Z",
+     "speed": 206.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:35.000Z",
+     "speed": 207.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:36.000Z",
+     "speed": 208.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:37.000Z",
+     "speed": 209.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:38.000Z",
+     "speed": 210.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:39.000Z",
+     "speed": 211.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:40.000Z",
+     "speed": 212.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:41.000Z",
+     "speed": 213.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:42.000Z",
+     "speed": 214.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:43.000Z",
+     "speed": 215.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:44.000Z",
+     "speed": 216.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:45.000Z",
+     "speed": 217.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:46.000Z",
+     "speed": 218.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:47.000Z",
+     "speed": 219.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:48.000Z",
+     "speed": 220.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:49.000Z",
+     "speed": 221.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:50.000Z",
+     "speed": 222.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:51.000Z",
+     "speed": 223.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:52.000Z",
+     "speed": 224.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:53.000Z",
+     "speed": 225.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:54.000Z",
+     "speed": 226.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:55.000Z",
+     "speed": 227.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:56.000Z",
+     "speed": 228.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:57.000Z",
+     "speed": 229.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:58.000Z",
+     "speed": 230.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:59.000Z",
+     "speed": 231.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:00.000Z",
+     "speed": 232.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:01.000Z",
+     "speed": 233.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:02.000Z",
+     "speed": 234.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:03.000Z",
+     "speed": 235.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:04.000Z",
+     "speed": 236.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:05.000Z",
+     "speed": 237.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:06.000Z",
+     "speed": 238.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:07.000Z",
+     "speed": 239.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:08.000Z",
+     "speed": 240.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:09.000Z",
+     "speed": 241.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:10.000Z",
+     "speed": 242.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:11.000Z",
+     "speed": 243.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:12.000Z",
+     "speed": 244.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:13.000Z",
+     "speed": 245.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:14.000Z",
+     "speed": 246.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:15.000Z",
+     "speed": 247.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:16.000Z",
+     "speed": 248.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:17.000Z",
+     "speed": 249.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:18.000Z",
+     "speed": 250.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:19.000Z",
+     "speed": 251.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:20.000Z",
+     "speed": 252.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:21.000Z",
+     "speed": 253.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:22.000Z",
+     "speed": 254.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:23.000Z",
+     "speed": 255.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:24.000Z",
+     "speed": 256.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:25.000Z",
+     "speed": 257.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:26.000Z",
+     "speed": 258.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:27.000Z",
+     "speed": 259.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:28.000Z",
+     "speed": 260.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:29.000Z",
+     "speed": 261.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:30.000Z",
+     "speed": 262.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:31.000Z",
+     "speed": 263.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:32.000Z",
+     "speed": 264.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:33.000Z",
+     "speed": 265.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:34.000Z",
+     "speed": 266.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:35.000Z",
+     "speed": 267.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:36.000Z",
+     "speed": 268.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:37.000Z",
+     "speed": 269.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:38.000Z",
+     "speed": 270.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:39.000Z",
+     "speed": 271.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:40.000Z",
+     "speed": 272.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:41.000Z",
+     "speed": 273.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:42.000Z",
+     "speed": 274.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:43.000Z",
+     "speed": 275.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:44.000Z",
+     "speed": 276.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:45.000Z",
+     "speed": 277.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:46.000Z",
+     "speed": 278.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:47.000Z",
+     "speed": 279.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:48.000Z",
+     "speed": 280.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:49.000Z",
+     "speed": 281.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:50.000Z",
+     "speed": 282.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:51.000Z",
+     "speed": 283.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:52.000Z",
+     "speed": 284.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:53.000Z",
+     "speed": 285.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:54.000Z",
+     "speed": 286.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:55.000Z",
+     "speed": 287.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:56.000Z",
+     "speed": 288.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:57.000Z",
+     "speed": 289.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:58.000Z",
+     "speed": 290.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:59.000Z",
+     "speed": 291.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "lap": 2,
+   "samples": [
+    {
+     "date": "2026-11-08T17:01:30.900Z",
+     "speed": 212.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:31.900Z",
+     "speed": 213.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:32.900Z",
+     "speed": 214.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:33.900Z",
+     "speed": 215.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:34.900Z",
+     "speed": 216.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:35.900Z",
+     "speed": 217.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:36.900Z",
+     "speed": 218.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:37.900Z",
+     "speed": 219.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:38.900Z",
+     "speed": 220.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:39.900Z",
+     "speed": 221.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:40.900Z",
+     "speed": 222.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:41.900Z",
+     "speed": 223.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:42.900Z",
+     "speed": 224.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:43.900Z",
+     "speed": 225.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:44.900Z",
+     "speed": 226.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:45.900Z",
+     "speed": 227.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:46.900Z",
+     "speed": 228.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:47.900Z",
+     "speed": 229.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:48.900Z",
+     "speed": 230.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:49.900Z",
+     "speed": 231.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:50.900Z",
+     "speed": 232.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:51.900Z",
+     "speed": 233.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:52.900Z",
+     "speed": 234.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:53.900Z",
+     "speed": 235.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:54.900Z",
+     "speed": 236.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:55.900Z",
+     "speed": 237.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:56.900Z",
+     "speed": 238.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:57.900Z",
+     "speed": 239.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:58.900Z",
+     "speed": 240.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:01:59.900Z",
+     "speed": 241.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:00.900Z",
+     "speed": 242.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:01.900Z",
+     "speed": 243.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:02.900Z",
+     "speed": 244.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:03.900Z",
+     "speed": 245.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:04.900Z",
+     "speed": 246.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:05.900Z",
+     "speed": 247.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:06.900Z",
+     "speed": 248.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:07.900Z",
+     "speed": 249.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:08.900Z",
+     "speed": 250.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:09.900Z",
+     "speed": 251.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:10.900Z",
+     "speed": 252.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:11.900Z",
+     "speed": 253.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:12.900Z",
+     "speed": 254.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:13.900Z",
+     "speed": 255.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:14.900Z",
+     "speed": 256.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:15.900Z",
+     "speed": 257.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:16.900Z",
+     "speed": 258.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:17.900Z",
+     "speed": 259.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:18.900Z",
+     "speed": 260.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:19.900Z",
+     "speed": 261.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:20.900Z",
+     "speed": 262.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:21.900Z",
+     "speed": 263.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:22.900Z",
+     "speed": 264.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:23.900Z",
+     "speed": 265.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:24.900Z",
+     "speed": 266.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:25.900Z",
+     "speed": 267.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:26.900Z",
+     "speed": 268.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:27.900Z",
+     "speed": 269.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:28.900Z",
+     "speed": 270.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:29.900Z",
+     "speed": 271.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:30.900Z",
+     "speed": 272.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:31.900Z",
+     "speed": 273.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:32.900Z",
+     "speed": 274.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:33.900Z",
+     "speed": 275.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:34.900Z",
+     "speed": 276.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:35.900Z",
+     "speed": 277.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:36.900Z",
+     "speed": 278.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:37.900Z",
+     "speed": 279.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:38.900Z",
+     "speed": 280.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:39.900Z",
+     "speed": 281.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:40.900Z",
+     "speed": 282.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:41.900Z",
+     "speed": 283.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:42.900Z",
+     "speed": 284.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:43.900Z",
+     "speed": 285.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:44.900Z",
+     "speed": 286.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:45.900Z",
+     "speed": 287.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:46.900Z",
+     "speed": 288.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:47.900Z",
+     "speed": 289.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:48.900Z",
+     "speed": 290.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:49.900Z",
+     "speed": 291.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:50.900Z",
+     "speed": 292.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:51.900Z",
+     "speed": 293.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:52.900Z",
+     "speed": 294.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:53.900Z",
+     "speed": 295.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:54.900Z",
+     "speed": 296.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:55.900Z",
+     "speed": 297.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:56.900Z",
+     "speed": 298.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:57.900Z",
+     "speed": 299.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:58.900Z",
+     "speed": 300.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": true,
+     "drs": 8.0
+    },
+    {
+     "date": "2026-11-08T17:02:59.900Z",
+     "speed": 301.0,
+     "rpm": 11000.0,
+     "gear": 7.0,
+     "throttle": 100.0,
+     "brake": false,
+     "drs": 8.0
+    }
+   ]
+  }
+ ],
+ "weather": [
+  {
+   "date": "2026-11-08T17:00:00.000Z",
+   "air": 25.0,
+   "track": 40.0,
+   "humidity": 50.0,
+   "pressure": 1010.0,
+   "rainfall": false,
+   "windSpeed": 1.5,
+   "windDirection": 180.0
+  },
+  {
+   "date": "2026-11-08T17:01:00.000Z",
+   "air": 25.1,
+   "track": 40.5,
+   "humidity": 50.0,
+   "pressure": 1010.0,
+   "rainfall": false,
+   "windSpeed": 1.5,
+   "windDirection": 180.0
+  },
+  {
+   "date": "2026-11-08T17:02:00.000Z",
+   "air": 25.2,
+   "track": 41.0,
+   "humidity": 50.0,
+   "pressure": 1010.0,
+   "rainfall": false,
+   "windSpeed": 1.5,
+   "windDirection": 180.0
+  }
+ ],
+ "results": [
+  {
+   "number": 1,
+   "abbreviation": "VER",
+   "team": "Team A",
+   "position": 1.0,
+   "classified": "1",
+   "status": "Finished",
+   "points": 25.0
+  },
+  {
+   "number": 4,
+   "abbreviation": "NOR",
+   "team": "Team B",
+   "position": 2.0,
+   "classified": "2",
+   "status": "Finished",
+   "points": 18.0
+  }
+ ],
+ "trackStatus": [
+  {
+   "date": "2026-11-08T17:00:00.000Z",
+   "status": "1",
+   "message": "AllClear"
+  },
+  {
+   "date": "2026-11-08T17:02:00.000Z",
+   "status": "4",
+   "message": "SCDeployed"
+  },
+  {
+   "date": "2026-11-08T17:04:00.000Z",
+   "status": "1",
+   "message": "AllClear"
+  }
+ ],
+ "raceControl": [
+  {
+   "date": "2026-11-08T17:02:00.000Z",
+   "category": "SafetyCar",
+   "message": "SAFETY CAR DEPLOYED",
+   "flag": null,
+   "lap": 2
+  },
+  {
+   "date": "2026-11-08T17:04:00.000Z",
+   "category": "Flag",
+   "message": "GREEN LIGHT - PIT EXIT OPEN",
+   "flag": "GREEN",
+   "lap": 3
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+# Unit tests, lint, build and the offline Playwright suite in Chromium, Firefox and WebKit on Linux.
+# Firefox can't be launched on the development Mac (docs/BROWSER-COMPATIBILITY.md), so it is verified here.
+# Nothing is deployed by this workflow.
+name: Browser tests
+on:
+  push:
+    branches: [main, 'release-*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Environment and browser versions
+        run: |
+          grep -E '^(PRETTY_NAME|VERSION_ID)=' /etc/os-release
+          node --version
+          npx playwright --version
+          node -e "const pw = require('@playwright/test'); (async () => { for (const b of [pw.chromium, pw.firefox, pw.webkit]) { const x = await b.launch(); console.log(b.name(), x.version()); await x.close(); } })().catch(e => { console.error(e); process.exit(1); })"
+      - name: Playwright (offline suite)
+        run: npx playwright test --project=chromium --project=firefox --project=webkit
+      - name: Large dataset backup and restore (120 MB, synthetic)
+        run: APEX_PERF=1 npx playwright test e2e/perf.spec.ts -g "large dataset" --project=chromium --project=firefox --project=webkit --workers=1
+      - name: OpenWEC-enabled build (VITE_OPENWEC=1; synthetic answers, no request reaches OpenWEC)
+        run: npm run e2e:openwec
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-results
+          path: |
+            e2e-results/results.json
+            test-results/
+          retention-days: 14

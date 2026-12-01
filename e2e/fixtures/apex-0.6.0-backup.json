@@ -1,0 +1,156 @@
+{
+ "format": "apex-engineering-backup",
+ "formatVersion": 2,
+ "appVersion": "0.6.0",
+ "createdAt": "2026-11-19T12:00:00.000Z",
+ "scope": "complete",
+ "manifest": {
+  "datasets": [
+   {
+    "id": "79a448cd2f6bc1b625513bee8ab1897da25fd4c0285a8ee07ef75ead431ffb1a",
+    "sha256": "79a448cd2f6bc1b625513bee8ab1897da25fd4c0285a8ee07ef75ead431ffb1a",
+    "name": "synthetic-0.6.csv",
+    "kind": "imported-file",
+    "processed": false
+   }
+  ],
+  "reports": [
+   {
+    "id": "r060",
+    "title": "Synthetic 0.6 report",
+    "type": "stints",
+    "appVersion": "0.6.0",
+    "methods": [
+     {
+      "id": "wec-stints",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "configs": [
+   {
+    "id": "c060",
+    "name": "Synthetic 0.6 config",
+    "type": "wec-timing",
+    "version": 1
+   }
+  ],
+  "models": {
+   "f1-strategy": "2.1.0",
+   "wec-strategy": "2.0.0",
+   "tyre-degradation": "2.0.0",
+   "lap-statistics": "1.0.0",
+   "clean-laps-f1": "1.0.0",
+   "telemetry-alignment": "1.0.0",
+   "wec-stints": "1.0.0",
+   "pit-stops-f1": "1.0.0",
+   "wec-timing-parser": "1.1.0",
+   "source-comparison": "1.0.0",
+   "corner-analysis": "1.1.0",
+   "driver-style": "1.0.0",
+   "performance-index": "2.0.0",
+   "historical-performance": "1.0.0",
+   "race-event-frequency": "1.0.0",
+   "telemetry-quality": "1.0.0"
+  }
+ },
+ "contents": {
+  "datasets": [
+   {
+    "meta": {
+     "id": "79a448cd2f6bc1b625513bee8ab1897da25fd4c0285a8ee07ef75ead431ffb1a",
+     "kind": "imported-file",
+     "name": "synthetic-0.6.csv",
+     "championship": "wec",
+     "source": "Synthetic test file",
+     "season": null,
+     "event": null,
+     "session": null,
+     "retrievedAt": "2026-11-19T12:00:00.000Z",
+     "version": "79a448cd2f6b",
+     "fields": [
+      "NUMBER",
+      "DRIVER_NUMBER",
+      "LAP_NUMBER",
+      "LAP_TIME"
+     ],
+     "records": 2,
+     "bytes": 71,
+     "storage": "indexeddb"
+    },
+    "original": {
+     "encoding": "text",
+     "data": "NUMBER;DRIVER_NUMBER;LAP_NUMBER;LAP_TIME\n7;1;1;1:40.000\n7;1;2;1:39.500\n"
+    },
+    "processed": null
+   }
+  ],
+  "reports": [
+   {
+    "id": "r060",
+    "type": "stints",
+    "title": "Synthetic 0.6 report",
+    "championship": "wec",
+    "season": null,
+    "event": "Synthetic",
+    "circuit": "Test",
+    "session": "Race",
+    "createdAt": "2026-11-19T12:00:00.000Z",
+    "updatedAt": "2026-11-19T12:00:00.000Z",
+    "sources": [],
+    "link": "",
+    "params": {
+     "car": "7"
+    },
+    "findings": [],
+    "tables": [],
+    "charts": [],
+    "notes": "",
+    "schema": 2,
+    "appVersion": "0.6.0",
+    "methods": [
+     {
+      "id": "wec-stints",
+      "version": "1.0.0"
+     }
+    ],
+    "outputs": {
+     "laps": {
+      "value": 2
+     }
+    },
+    "datasets": [
+     {
+      "id": "79a448cd2f6bc1b625513bee8ab1897da25fd4c0285a8ee07ef75ead431ffb1a",
+      "label": "synthetic-0.6.csv",
+      "source": "Synthetic test file",
+      "kind": "imported-file",
+      "retrievedAt": "2026-11-19T12:00:00.000Z",
+      "storage": "indexeddb"
+     }
+    ]
+   }
+  ],
+  "configs": [
+   {
+    "id": "c060",
+    "name": "Synthetic 0.6 config",
+    "type": "wec-timing",
+    "championship": "wec",
+    "version": 1,
+    "createdAt": "2026-11-19T12:00:00.000Z",
+    "updatedAt": "2026-11-19T12:00:00.000Z",
+    "params": {},
+    "extra": null,
+    "dataset": {
+     "id": "79a448cd2f6bc1b625513bee8ab1897da25fd4c0285a8ee07ef75ead431ffb1a",
+     "label": "synthetic-0.6.csv",
+     "source": "Synthetic test file"
+    },
+    "history": []
+   }
+  ]
+ },
+ "checksum": "f92b314b0354ee430a435af24f52db9bc1e48f9fb6d915a6df8333dc67216496"
+}
