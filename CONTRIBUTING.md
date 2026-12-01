@@ -24,6 +24,9 @@ npm run e2e        # Chromium, Firefox, WebKit; public APIs blocked
 - **Label every value**: measured, derived, estimated, statistical or simulated; show missing data as missing, never
   as zero.
 - **F1 and WEC stay separate**: shared tools take the championship from the route; WEC code never reads F1 data.
+- **The public website has no F1 data** ([docs/PUBLIC-SITE.md](docs/PUBLIC-SITE.md)): leave a new page that needs F1 data
+  out of it (`src/App.tsx` and `src/app/nav.ts`), use `useParams` or `selectedChampionship` for shared pages, add the
+  page to `e2e/site.spec.ts`, and run `npm run e2e:site`.
 - **User-facing text** goes through `t()`/`tx()`; add the Korean string to `src/i18n/ko.ts`, keyed by the English.
 - **Documentation follows the code**: the demonstrations in `docs/REPRODUCING.md` are checked by `e2e/demo.spec.ts`
   (offline) and `e2e/live.spec.ts` (real APIs); after a dependency change run `npm run docs:notices` to regenerate

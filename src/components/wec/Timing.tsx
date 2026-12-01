@@ -54,6 +54,10 @@ function readPreview(name: string, bytes: Uint8Array, encoding?: string, delimit
   return { name, bytes, encoding: dec.encoding, warning: dec.warning, delimiter: p.delimiter, header: p.header, rows: p.rows.slice(0, 5).map(r => r.cells), mapping };
 }
 
+// The public website offers the synthetic test file, so that its WEC analyses can be tried without a timing file. The
+// literal build constant keeps the file out of every other build.
+const loadExample = __APEX_SITE__ ? async () => new Uint8Array(await (await fetch((await import('../../../e2e/fixtures/synthetic-timing.csv?url')).default)).arrayBuffer()) : null;
+
 export function TimingImport() {
   const { metas, error } = useDatasets();
   const events = useAsync(eventOptions, []);
@@ -65,8 +69,7 @@ export function TimingImport() {
   const problems = preview ? mappingProblems(preview.mapping) : [];
   const ignored = preview ? preview.header.filter(h => !Object.values(preview.mapping).includes(h)) : [];
 
-  const doImport = async () => {
-    if (!preview) return;
+  const doImport = async (preview: Preview) => {
     const opt = events.data?.find(o => o.value === event) ?? null;
     setBusy(true);
     try {
@@ -134,9 +137,15 @@ export function TimingImport() {
           <Select label={tx('Event (optional, enables session checks)')} value={event || null} options={[{ value: '', label: tx('No event') }, ...(events.data ?? []).map(o => ({ value: o.value, label: o.label }))]} onChange={v => setEvent(v)} />
           {problems.map(m => <p key={m} role="alert" className="text-[12px] text-red">{tn(m)}</p>)}
           <div className="flex gap-2">
-            <button className={btnPrimary} disabled={!!problems.length || busy} onClick={doImport}>{busy ? tx('Validating…') : tx('Import and validate')}</button>
+            <button className={btnPrimary} disabled={!!problems.length || busy} onClick={() => void doImport(preview)}>{busy ? tx('Validating…') : tx('Import and validate')}</button>
             <button className={btn} onClick={() => setPreview(null)}>{tx('Cancel')}</button>
           </div>
+        </div>
+      )}
+      {loadExample && !preview && (
+        <div className="mt-2 space-y-1">
+          <button className={btnPrimary} disabled={busy} onClick={() => void loadExample().then(bytes => doImport(readPreview('synthetic-timing.csv', bytes)), (err: Error) => setMessage({ ok: false, text: `synthetic-timing.csv: import failed (${err.message}). The file was not stored.` }))}>{busy ? tx('Validating…') : tx('Load the synthetic example')}</button>
+          <p className="text-[11px] text-muted">{tx('Its cars, drivers and times are invented.')}</p>
         </div>
       )}
       {message && <p role="status" className={`mt-2 text-[12px] ${message.ok ? 'text-text' : 'text-red'}`}>{tn(message.text)} {message.id && <a className="text-cyan underline" href={href('/validation', { ds: message.id })}>{tx('Validation report')}</a>}</p>}

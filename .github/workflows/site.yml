@@ -1,0 +1,42 @@
+# Deploys the public website (npm run build:site: no F1 data, docs/PUBLIC-SITE.md) to GitHub Pages. It is started by hand
+# only, runs only in the public repository, and deploys exactly the files its tests have just passed on.
+name: Website
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: website
+jobs:
+  build:
+    if: github.repository == 'DamianoX7/apex-race-engineering' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build # Playwright also serves the normal build; only dist-site is deployed
+      - run: npm run build:site
+      - name: Website tests (fail on any request to another address)
+        run: APEX_E2E_SITE=1 npx playwright test --project=site-chromium
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist-site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

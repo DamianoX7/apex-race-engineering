@@ -20,6 +20,10 @@ development repository; this file summarises what each version added.
   and the home page shows the notice those guidelines ask for. The last figures made from OpenF1 or OpenWEC data, also
   some in unused translations and comments, and the Jolpica screenshot are out of the public copy; a test keeps them
   out. Jolpica gets APEX's User-Agent where the browser allows it. CI actions updated to v7.
+- **Public website (2026-12-01):** a separate build without F1 data (<https://damianox7.github.io/apex-race-engineering/>).
+  It has the WEC tools, the Wikipedia data and a synthetic example. F1 pages are replaced by a notice, every provider
+  request is refused, and the browser may connect only to the website's own address. It is deployed by hand, after its
+  tests ([docs/PUBLIC-SITE.md](docs/PUBLIC-SITE.md)).
 - **F1 source validation:** APEX's source comparison matched an independent implementation on every lap row of
   four 2026 races (VALIDATED WITH LIMITATIONS); OpenF1 and Jolpica agree on every lap except lap 1, which differs on
   every car (data check FAILED, rule 99 %).

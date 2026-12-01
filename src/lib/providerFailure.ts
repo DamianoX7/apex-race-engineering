@@ -7,6 +7,7 @@
 // no-cors request to it succeeded) and an F1 session is scheduled at that moment; otherwise it is reported as what
 // can be shown.
 import { isAbort } from './fetcher.ts';
+import { SITE } from './site.ts';
 import { jolpica } from '../data/f1/jolpica.ts';
 
 export type FailureKind =
@@ -97,7 +98,7 @@ export function openf1Evidence(): Promise<Evidence> {
   if (evidence && Date.now() - evidence.at < 60_000) return evidence.promise;
   const promise = (async (): Promise<Evidence> => {
     const online = typeof navigator === 'undefined' || navigator.onLine !== false;
-    if (!online) return { online, hostAnswered: false, liveSession: null };
+    if (!online || SITE) return { online, hostAnswered: false, liveSession: null };
     const [hostAnswered, liveSession] = await Promise.all([
       fetch('https://api.openf1.org/v1/meetings?meeting_key=latest', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(8000) }).then(() => true, () => false),
       jolpica.schedule(new Date().getUTCFullYear(), AbortSignal.timeout(8000)).then(races => sessionAt(races, Date.now()), () => null),

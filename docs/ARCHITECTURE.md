@@ -114,6 +114,9 @@ sequenceDiagram
 - **FastF1 export:** `scripts/fastf1/export.py` (run by the user, who needs an F1TV subscription for the data) writes a
   JSON file that the Provider Comparison page imports and compares with OpenF1; only a synthetic export is in the
   repository.
+- **Public website (separate build):** `npm run build:site` sets `SITE` (`src/lib/site.ts`). The F1-only pages are left
+  out, shared pages show WEC, `createClient` refuses every provider request, and a policy in the page lets the browser
+  connect to the website's own address only ([PUBLIC-SITE.md](PUBLIC-SITE.md)).
 - **OpenWEC (optional module):** APEX's own OpenWEC client and panel (`src/data/wec/openwec.ts`,
   `src/components/wec/OpenWec.tsx`) are built in only when `VITE_OPENWEC=1` is set: `vite.config.ts` turns the flag
   into the build-time constant `__APEX_OPENWEC__`, and the WEC Timing page imports the panel lazily behind it, so the

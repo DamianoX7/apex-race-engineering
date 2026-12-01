@@ -7,8 +7,8 @@
 Developed in a private repository from 2026-11-22 to 2026-12-01, starting from 0.9.0 (`794713e`). Version 1.0.0 since
 `8a5b31d`; then test fixes (`e9125e8`, `bc3b263`, `662800b`), paced live tests (`e763713`), OpenWEC conditional loading
 and licensing statements (`dfa59e0`), the portfolio work, OpenWEC's written terms (`ebee436`) and the publication
-review of 2026-12-01. Dated statements describe the state on that date. The release is prepared as **source code**; the
-app is not hosted ([DEPLOYMENT.md](../DEPLOYMENT.md)).
+review of 2026-12-01. Dated statements describe the state on that date. The release is published as **source code**.
+Only a separate build without F1 data is hosted, as a website ([PUBLIC-SITE.md](PUBLIC-SITE.md)).
 
 Status words: **IMPLEMENTED**, **AUTOMATED-TESTED**, **INDEPENDENTLY VALIDATED**, **MANUALLY VERIFIED**, **NOT VERIFIED**,
 **NOT PERFORMED**, **BLOCKED**. Passing automated tests do not make this release production-ready; the optional server
@@ -39,6 +39,7 @@ in particular is not a production service.
 | Portfolio | README as a project introduction, eight screenshots, light-theme compound colours, stint marker shapes, time zones on WEC provenance | Yes (`796fd25`) | Compound contrast test; offline suite | — | Light theme reviewed by eye on one page |
 | 2026-12-01 | OpenWEC's written terms: its attribution with OpenWEC data and in reports (page, print, CSV, JSON); OpenWEC loads only through the local dev server, which adds the owner's key; the APEX server's OpenWEC exception from `97cc9ac` removed | Yes | Unit (`openwec-proxy.test.ts`, `reproduce.test.ts`, `openwec.test.ts`); browser (default and OpenWEC-enabled builds, synthetic answers); one scripted check of the dev server with the real key (a key-only resource and the panel's availability check answered; another website and a false host name were refused; the key was in none of the answers checked). No full session was loaded with real data | — | NOT VERIFIED |
 | 2026-12-01 | Publication review: Formula 1's guidelines, terms read again, team radio playback removed, home-page notice, remaining figures made from OpenF1 and OpenWEC data removed, new screenshots without provider data, Jolpica User-Agent, CI actions v7 | Yes | Unit (including a check for withheld figures); browser; the exported public copy on its own (section 4) | — | Screenshots checked by eye |
+| 2026-12-01 | Public website without F1 data: F1 pages replaced by a notice, shared pages fixed to WEC, every provider request refused, a page policy that allows connections to its own address only, the synthetic example, credits on every page, deployment by hand after its tests | Yes | Unit (`site.test.ts`, deployment check); browser (`e2e:site`) | — | Screens checked by eye |
 
 ## 2. Model validation status changes
 
@@ -113,6 +114,9 @@ unless noted; times UTC.
 | CI: run 46424223448 on `97cc9ac` (2026-11-30) | **All steps passed**: unit 239; offline suite 150 passed, 6 not run by design (Chromium, Firefox, WebKit); 120 MB passed in all three; OpenWEC-enabled build 12 passed |
 | CI: run 46648357504 on `ebee436` (2026-12-01) | **All steps passed**: unit 244; offline suite 150 passed, 6 not run by design (Chromium, Firefox, WebKit); 120 MB passed in all three; OpenWEC-enabled build 15 passed |
 | Publication review, local (2026-12-01) | Development tree: typecheck and lint pass, unit 246 passed. Exported public copy on its own, after a fresh `npm ci`: unit 242 passed and 4 skipped (they need private records), lint and build pass, offline suite 100 passed and 4 not run by design (Chromium, WebKit), OpenWEC-enabled build 10 passed (synthetic answers). Only documents changed after that. With real data: the replay of one 2026 race loaded and played in Chromium without a team-radio request, and Jolpica answered pages that set a User-Agent (Chromium, WebKit) |
+| CI: run 46654808387 on `6d3cbb4` (2026-12-01) | **All steps passed**: unit 246; offline suite 150 passed, 6 not run by design (Chromium, Firefox, WebKit); 120 MB passed in all three; OpenWEC-enabled build 15 passed |
+| Public repository, first CI run (46667691046, 2026-12-01) | **All steps passed**: unit 242 passed, 4 skipped (they need private records); offline suite 150 passed, 6 not run by design; 120 MB passed in all three browsers; OpenWEC-enabled build 15 passed |
+| Public website, local (2026-12-01) | Typecheck and lint pass; unit 249 passed. Chromium and WebKit: offline suite 100 passed and 4 not run by design, OpenWEC-enabled build 10 passed, website 12 passed. The website tests open 41 addresses, some of which ask for F1 data: no request to another address, and none refused by the page policy |
 
 Baseline at the start of 1.0 (`794713e`): 225 unit tests passed; offline browser suite 80 passed after a rerun (the
 first run had 6 WebKit timeouts caused by the Mac sleeping on battery, confirmed with `pmset`). Unit tests now number
@@ -128,7 +132,7 @@ and nine tests were added; line coverage of the remaining code rose from 94.7 % 
 | OpenF1 live lock in Firefox and real Safari | NOT PERFORMED | Only Chromium and WebKit met a real lock (0.9); browser tests simulate it |
 | WEC timing-file validation | BLOCKED | No genuine timing export available |
 | WEC lap data from an API | NOT INCLUDED | OpenWEC's laps are for its API key holders' own analysis (terms of 2026-12-01) |
-| Public hosting of the app | BLOCKED | Needs permission for F1 data ([DEPLOYMENT.md](../DEPLOYMENT.md)) |
+| Public hosting of the F1 tools | BLOCKED | Needs permission for F1 data ([DEPLOYMENT.md](../DEPLOYMENT.md)); the website has none |
 | Real Safari for the portfolio changes | NOT PERFORMED | The Safari scripts were not re-run in this phase |
 | FastF1 real data | BLOCKED | Needs an F1TV subscription |
 | External security review, penetration test, production deployment of the server | NOT PERFORMED | Out of scope for the portfolio release |
@@ -159,7 +163,8 @@ The optional server is not deployed and not externally reviewed ([SECURITY.md](.
 
 ## Publication
 
-The public copy is a new repository made from this tree with one initial commit. It has no earlier development history
-and does not contain the material withheld from the public copy
+The public repository began on 2026-12-01 with one commit made from this tree. It has no earlier development history and
+does not contain the material withheld from the public copy
 ([DATA_ATTRIBUTION.md](../DATA_ATTRIBUTION.md#withheld-from-the-public-copy)). OpenWEC stays out of every public build
-([OPENWEC-PROVIDER.md](OPENWEC-PROVIDER.md#openwecs-terms)). Hosting the app is not part of the release.
+([OPENWEC-PROVIDER.md](OPENWEC-PROVIDER.md#openwecs-terms)). Only the website build without F1 data is hosted
+([PUBLIC-SITE.md](PUBLIC-SITE.md)).

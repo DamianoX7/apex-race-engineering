@@ -6,8 +6,9 @@ import { DataStatus } from '../app/Shell.tsx';
 import { Async, DataTable, Panel, ProviderFailure, Stat, Tag, Unavailable } from '../components/ui.tsx';
 import { finished, openf1, type Driver, type Lap, type Session } from '../data/f1/openf1.ts';
 import { durationLabel, wec, type WecSeason } from '../data/wec/dataset.ts';
-import { getStatus, SOURCES, sourceOf, subscribeStatus, type SourceId } from '../lib/fetcher.ts';
+import { getStatus, SOURCE_IDS, SOURCES, sourceOf, subscribeStatus } from '../lib/fetcher.ts';
 import { clock, date, lapTime, ms } from '../lib/format.ts';
+import { SITE } from '../lib/site.ts';
 import { finite, outliers, steadiestWindow } from '../lib/stats.ts';
 import { useAsync } from '../lib/useAsync.ts';
 import { speedUnit, speedVal } from '../lib/units.ts';
@@ -19,6 +20,7 @@ import { useReports } from '../data/reports.ts';
 
 /** Finished F1 sessions of the current season, or the previous one before the season starts. */
 async function latestF1() {
+  if (SITE) return { sessions: [], meetings: [] };
   const year = new Date().getFullYear();
   let sessions = (await openf1.sessions({ year })).filter(finished);
   if (!sessions.length) sessions = (await openf1.sessions({ year: year - 1 })).filter(finished);
@@ -40,7 +42,7 @@ function ChampionshipPanels() {
   const w = useAsync(latestWec, []);
   return (
     <div className="grid gap-3 md:grid-cols-2">
-      <Panel title={tx('Formula 1')} actions={<a className="flex items-center gap-1 text-[12px] text-cyan hover:underline" href={href('/f1')}>{tx('F1 dashboard')} <ArrowRight size={13} /></a>}>
+      {!SITE && <Panel title={tx('Formula 1')} actions={<a className="flex items-center gap-1 text-[12px] text-cyan hover:underline" href={href('/f1')}>{tx('F1 dashboard')} <ArrowRight size={13} /></a>}>
         <Async state={f1} label={tx('Loading F1 sessions…')}>
           {({ sessions, meetings }) => {
             const last = sessions.at(-1);
@@ -56,7 +58,7 @@ function ChampionshipPanels() {
             );
           }}
         </Async>
-      </Panel>
+      </Panel>}
       <Panel title={tx('FIA World Endurance Championship')} actions={<a className="flex items-center gap-1 text-[12px] text-cyan hover:underline" href={href('/wec')}>{tx('WEC dashboard')} <ArrowRight size={13} /></a>}>
         <Async state={w} label={tx('Loading WEC dataset…')}>
           {season => {
@@ -73,6 +75,11 @@ function ChampionshipPanels() {
           }}
         </Async>
       </Panel>
+      {SITE && (
+        <Panel title={tx('Formula 1')} actions={<a className="flex items-center gap-1 text-[12px] text-cyan hover:underline" href={href('/f1')}>{tx('Why')} <ArrowRight size={13} /></a>}>
+          <p className="text-[13px]">{tx('This website loads no F1 data.')} {tx('The F1 tools run only when you run APEX on your own computer, for private, non-commercial learning.')}</p>
+        </Panel>
+      )}
     </div>
   );
 }
@@ -174,17 +181,19 @@ function DataStatusPanel() {
   const status = useSyncExternalStore(subscribeStatus, getStatus);
   const w = useAsync(() => wec.index(), []);
   const warnings = [
-    'No live timing: the OpenF1 free tier serves a session only after it ends.',
     'WEC lap and stint timing is not public; it appears only for official timing CSV files you import.',
-    'MultiViewer circuit metadata can describe an older layout; the layout year is shown wherever it is used.',
+    ...(SITE ? [] : [
+      'No live timing: the OpenF1 free tier serves a session only after it ends.',
+      'MultiViewer circuit metadata can describe an older layout; the layout year is shown wherever it is used.',
+    ]),
   ];
   if (w.error) warnings.unshift(`WEC dataset missing: ${w.error.message}`);
-  for (const id of Object.keys(SOURCES) as SourceId[]) if (status[id].state === 'error') warnings.unshift(`${SOURCES[id].name}: ${status[id].error}`);
+  for (const id of SOURCE_IDS) if (status[id].state === 'error') warnings.unshift(`${SOURCES[id].name}: ${status[id].error}`);
   return (
     <div className="grid gap-3 lg:grid-cols-[3fr_2fr]">
       <DataTable
         caption={tx('Data sources')}
-        rows={Object.keys(SOURCES) as SourceId[]}
+        rows={SOURCE_IDS}
         rowKey={id => id}
         columns={[
           { key: 'n', label: tx('Source'), render: id => <a className="hover:text-cyan hover:underline" href={SOURCES[id].url} target="_blank" rel="noreferrer">{tn(SOURCES[id].name)}</a> },
@@ -232,7 +241,12 @@ function YourData() {
   );
 }
 
-const LIMITS = [
+const LIMITS = SITE ? [
+  'WEC lap analysis uses timing files you import; the samples are synthetic.',
+  'WEC results come from Wikipedia, a secondary source compiled by its editors.',
+  'Strategy results are simulated from your inputs and are not calibrated against real races.',
+  'This website loads no F1 data.',
+] : [
   'WEC lap analysis uses timing files you import; the samples are synthetic.',
   'OpenF1’s free tier is historical only and refuses all requests during live F1 sessions.',
   'Public telemetry is about 3–4 samples per second with an on/off brake: no brake pressure, tyre temperature or fuel.',
@@ -247,9 +261,9 @@ export default function Home() {
         <div>
           <h1 className="num text-xl font-bold tracking-[0.18em]">{tx('APEX')} <span className="text-lime">{tx('ENGINEERING')}</span></h1>
           <p className="label mt-0.5">{tx('Motorsport Data. Engineering Intelligence.')}</p>
-          <p className="mt-2 max-w-3xl text-[13px]">{tx('A motorsport engineering analysis platform for Formula 1 and the FIA WEC: real race data, transparent models, and the validation evidence behind every result.')}</p>
+          <p className="mt-2 max-w-3xl text-[13px]">{SITE ? tx('A motorsport engineering analysis platform, here for the FIA WEC: race results, timing analysis and strategy, with transparent models and their validation status.') : tx('A motorsport engineering analysis platform for Formula 1 and the FIA WEC: real race data, transparent models, and the validation evidence behind every result.')}</p>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted">
-            <li>{tx('F1 and WEC are separate environments')}</li>
+            {!SITE && <li>{tx('F1 and WEC are separate environments')}</li>}
             <li>{tx('Real data where it is available; synthetic files are labelled')}</li>
             <li>{tx('Every result shows its source and validation status')}</li>
           </ul>
@@ -275,9 +289,9 @@ export default function Home() {
           </a>
         ))}
       </Panel>
-      <div className="grid gap-3 xl:grid-cols-2">
+      <div className={`grid gap-3 ${SITE ? '' : 'xl:grid-cols-2'}`}>
         <Panel title={tx('Recent sessions')} bodyClass="p-0"><RecentSessions /></Panel>
-        <Panel title={tx('Performance highlights')}><Highlights /></Panel>
+        {!SITE && <Panel title={tx('Performance highlights')}><Highlights /></Panel>}
       </div>
       <Panel title={tx('Data status')}><DataStatusPanel /></Panel>
       {/* Formula 1's guidelines ask unofficial websites for exactly this text on their home page (docs/DATA-SOURCES.md). */}

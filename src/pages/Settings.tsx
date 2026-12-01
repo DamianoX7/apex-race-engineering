@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { setTheme, useTheme, type Theme } from '../app/theme.ts';
 import { DataTable, PageHeader, Panel, Select } from '../components/ui.tsx';
 import { CANONICAL, setUnits, useUnits } from '../lib/units.ts';
-import { getStatus, SOURCES, subscribeStatus, type SourceId } from '../lib/fetcher.ts';
+import { getStatus, SOURCE_IDS, SOURCES, subscribeStatus } from '../lib/fetcher.ts';
 import { clock } from '../lib/format.ts';
 import { useReports } from '../data/reports.ts';
 import { useDatasets } from '../data/datasets.ts';
@@ -60,7 +60,7 @@ export default function Settings() {
       <Panel title={tx('Requests this visit')} bodyClass="p-0">
         <DataTable
           caption={tx('Requests per data source')}
-          rows={Object.keys(SOURCES) as SourceId[]}
+          rows={SOURCE_IDS}
           rowKey={id => id}
           columns={[
             { key: 'n', label: tx('Source'), render: id => SOURCES[id].name },

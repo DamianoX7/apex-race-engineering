@@ -14,13 +14,14 @@ import { lapWindow, openf1 } from '../data/f1/openf1.ts';
 import { wec } from '../data/wec/dataset.ts';
 import { markStage } from '../data/workflow.ts';
 import { date, ms } from '../lib/format.ts';
+import { SITE } from '../lib/site.ts';
 import { useAsync } from '../lib/useAsync.ts';
 import { t as tx, tn } from '../i18n/index.ts';
 
 export default function Validation() {
   const { query } = useRoute();
   const { metas, loaded } = useDatasets();
-  const src = query.get('src') === 'f1' ? 'f1' : 'wec';
+  const src = !SITE && query.get('src') === 'f1' ? 'f1' : 'wec';
   const imported = metas.filter(m => m.kind === 'imported-file');
   const selected = imported.find(m => m.id === query.get('ds')) ?? imported[0] ?? null;
   return (
@@ -29,12 +30,12 @@ export default function Validation() {
       <WorkflowStatus current="validated" />
       <div className="grid gap-3 lg:grid-cols-[300px_minmax(0,1fr)]">
         <div className="space-y-3">
-          <div className="grid grid-cols-2 border border-line" role="group" aria-label={tx('Dataset type')}>
+          {!SITE && <div className="grid grid-cols-2 border border-line" role="group" aria-label={tx('Dataset type')}>
             {(['wec', 'f1'] as const).map(x => (
               <button key={x} aria-pressed={src === x} onClick={() => setQuery({ src: x === 'wec' ? null : x })}
                 className={`num py-1.5 text-[11px] font-semibold ${src === x ? 'bg-panel-2 text-lime' : 'text-muted hover:text-text'}`}>{x === 'wec' ? tx('IMPORTED FILES') : tx('F1 SESSION DATA')}</button>
             ))}
-          </div>
+          </div>}
           {src === 'wec' ? (
             <>
               <TimingImport />

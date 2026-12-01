@@ -36,6 +36,8 @@ jobs:
         run: APEX_PERF=1 npx playwright test e2e/perf.spec.ts -g "large dataset" --project=chromium --project=firefox --project=webkit --workers=1
       - name: OpenWEC-enabled build (VITE_OPENWEC=1; synthetic answers, no request reaches OpenWEC)
         run: npm run e2e:openwec
+      - name: Public website build (no F1 data; fails on any request to another address)
+        run: npm run e2e:site
       - uses: actions/upload-artifact@v7
         if: always()
         with:

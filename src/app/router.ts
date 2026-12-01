@@ -1,5 +1,6 @@
 // Hash router: works from any static host path without server rewrites, and keeps selector state in the URL
 // so analyses can be bookmarked and linked from reports.
+import { SITE } from '../lib/site.ts';
 import { useSyncExternalStore } from 'react';
 import { newRouteScope } from '../lib/fetcher.ts';
 
@@ -57,11 +58,14 @@ export function match(pattern: string, path: string): Record<string, string> | n
 
 export type Championship = 'f1' | 'wec';
 
+/** The championship a shared page shows: its `c` parameter, F1 without one; always WEC on the public website (no F1 data). */
+export const selectedChampionship = (query: URLSearchParams): Championship => (SITE || query.get('c') === 'wec' ? 'wec' : 'f1');
+
 /** Championship context of a route: the module itself, or the `c` parameter of shared tools and library pages. */
 export function championshipOf({ path, query }: Route): Championship | null {
-  if (path.startsWith('/f1')) return 'f1';
+  if (path.startsWith('/f1')) return SITE ? null : 'f1';
   if (path.startsWith('/wec')) return 'wec';
-  if (path.startsWith('/tools') || path.startsWith('/library')) return query.get('c') === 'wec' ? 'wec' : 'f1';
-  if (path === '/compare') return (query.get('kind') ?? 'f1').startsWith('wec') ? 'wec' : 'f1';
+  if (path.startsWith('/tools') || path.startsWith('/library')) return selectedChampionship(query);
+  if (path === '/compare') return SITE || (query.get('kind') ?? 'f1').startsWith('wec') ? 'wec' : 'f1';
   return null;
 }

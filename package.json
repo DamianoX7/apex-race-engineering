@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:site": "tsc && VITE_SITE=1 vite build --outDir dist-site",
     "preview": "vite preview",
     "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" \"server/**/*.test.ts\"",
     "typecheck": "tsc",
@@ -19,6 +20,7 @@
     "e2e:perf": "npm run build && APEX_PERF=1 playwright test e2e/perf.spec.ts --project=chromium --project=webkit --workers=1",
     "perf": "node --expose-gc scripts/perf-large.ts",
     "e2e:openwec": "VITE_OPENWEC=1 vite build --outDir dist-openwec && APEX_E2E_OPENWEC=1 playwright test --project=openwec-chromium --project=openwec-firefox --project=openwec-webkit",
+    "e2e:site": "npm run build:site && APEX_E2E_SITE=1 playwright test --project=site-chromium --project=site-firefox --project=site-webkit",
     "e2e:live": "playwright test --project=live-chromium --project=live-firefox --project=live-webkit --workers=1",
     "server": "node server/index.ts",
     "server:admin": "node server/admin.ts",

@@ -102,8 +102,8 @@ Their "Other Intellectual Property Rights" include results and timing data, stat
 
 **What APEX does.** This repository contains no F1 timing data, results, audio, logos, images or typefaces. Team radio
 playback was removed on 2026-12-01. The home page shows the notice the guidelines ask unofficial websites for. The F1
-tools are meant for private, non-commercial learning on your own computer, and the app is not hosted
-([DEPLOYMENT.md](../DEPLOYMENT.md)).
+tools are meant for private, non-commercial learning on your own computer. Only a separate build without F1 data is
+hosted as a website ([PUBLIC-SITE.md](PUBLIC-SITE.md)).
 
 **What stays open.** These are Formula 1's published statements, not a legal ruling, and this is not legal advice.
 APEX analyses timing data, so whether even private use needs permission is Formula 1's to say; its guidelines give a

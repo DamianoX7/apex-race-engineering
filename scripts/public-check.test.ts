@@ -41,6 +41,18 @@ test('nothing derived from OpenWEC is included', () => {
   assert.deepEqual(textFiles.filter(f => f !== 'scripts/public-check.test.ts' && removed.test(text(f))), []);
 });
 
+// Hosting the normal build would show F1 data to visitors (DEPLOYMENT.md), so only the website build may be deployed.
+test('the only deployment is the website build, started by hand, in the public repository', () => {
+  const deploying = tracked.filter(f => f.startsWith('.github/workflows/') && /pages/i.test(text(f)));
+  assert.deepEqual(deploying, ['.github/workflows/site.yml']);
+  const site = text('.github/workflows/site.yml');
+  assert.match(site, /^on: workflow_dispatch$/m);
+  assert.deepEqual([...site.matchAll(/^ +path: (.+)$/gm)].map(m => m[1]), ['dist-site']);
+  assert.match(site, /if: github\.repository == 'DamianoX7\/apex-race-engineering' && github\.ref == 'refs\/heads\/main'/);
+  assert.ok(site.indexOf('playwright test --project=site-chromium') < site.indexOf('upload-pages-artifact'), 'the tests run before the files are uploaded');
+  assert.match(text('package.json'), /"build:site": "tsc && VITE_SITE=1 vite build --outDir dist-site"/);
+});
+
 test('every relative link in the Markdown documentation resolves', () => {
   const broken = tracked.filter(f => f.endsWith('.md') && isPublic(f)).flatMap(f => [...text(f).matchAll(/\]\(([^)#\s]+)(#[^)]*)?\)/g)]
     .map(m => m[1]).filter(t => !/^(https?:|mailto:)/.test(t)).filter(t => !existsSync(resolve(dirname(join(root, f)), t))).map(t => `${f} -> ${t}`));

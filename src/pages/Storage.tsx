@@ -14,6 +14,7 @@ import { beginRestore, finishRestore, pendingRestore, rollbackRestore } from '..
 import { clearReports, replaceReports, reportStore, useReports } from '../data/reports.ts';
 import { recordsError } from '../storage/migrations.ts';
 import { date } from '../lib/format.ts';
+import { SITE } from '../lib/site.ts';
 import { readJSON } from '../lib/storage.ts';
 import { t as tx, tn } from '../i18n/index.ts';
 
@@ -77,7 +78,7 @@ export default function Storage() {
       <InterruptedRestore />
       <QuarantinePanel />
       <UsageWarning usage={est.usage} quota={est.quota} local={localStorageBytes()} />
-      <StorageModePanel localBytes={est.usage} lastBackup={lastBackup} />
+      {!SITE && <StorageModePanel localBytes={est.usage} lastBackup={lastBackup} />}
       <Panel title={tx('Storage')}>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">
           <Stat label={tx('Site storage used')} value={est.supported ? fmtBytes(est.usage) : 'not reported'} hint={tx('browser estimate, all APEX storage')} />

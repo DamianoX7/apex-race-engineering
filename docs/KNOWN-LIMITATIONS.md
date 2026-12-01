@@ -52,5 +52,6 @@ Jolpica's data is licensed CC BY-NC-SA 4.0; OpenF1 limits its data to non-commer
 covers it. APEX and the results it derives from them are for non-commercial use ([DATA-SOURCES.md](DATA-SOURCES.md)).
 
 Formula 1's guidelines do not allow its timing data in apps, or educational use of it on websites. The F1 tools are for
-private learning on your own computer, and hosting them publicly needs permission; whether private use does is
+private learning on your own computer, and hosting them publicly needs permission, so the public website has none of
+them ([PUBLIC-SITE.md](PUBLIC-SITE.md)); whether private use does is
 Formula 1's to say ([DATA-SOURCES.md](DATA-SOURCES.md#formula-1s-guidelines)).

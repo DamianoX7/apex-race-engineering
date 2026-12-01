@@ -1,11 +1,12 @@
 // Layout and selectors shared by the engineering tools. Selections live in the URL (c, season, s, d, l, d2, l2).
 import type { ReactNode } from 'react';
-import { href, setQuery, useRoute, type Championship } from '../app/router.ts';
+import { href, selectedChampionship, setQuery, useRoute, type Championship } from '../app/router.ts';
 import { ProviderFailure, Select, Unavailable } from './ui.tsx';
 import { sourceOf } from '../lib/fetcher.ts';
 import { currentYear, OPENF1_FIRST_SEASON, seasonSessions } from '../data/f1/f1.ts';
 import { openf1, type Driver, type Lap } from '../data/f1/openf1.ts';
 import { date, lapTime } from '../lib/format.ts';
+import { SITE } from '../lib/site.ts';
 import { useAsync } from '../lib/useAsync.ts';
 import { t as tx, tn } from '../i18n/index.ts';
 
@@ -23,7 +24,7 @@ export function useParams() {
   const { query } = useRoute();
   const n = (k: string) => (query.get(k) ? Number(query.get(k)) : null);
   return {
-    c: (query.get('c') === 'wec' ? 'wec' : 'f1') as Championship,
+    c: selectedChampionship(query),
     season: n('season') ?? currentYear(),
     s: n('s'), d: n('d'), l: n('l'), d2: n('d2'), l2: n('l2'),
     get: (k: string) => query.get(k),
@@ -32,6 +33,7 @@ export function useParams() {
 
 export function ChampionshipSwitch() {
   const { c } = useParams();
+  if (SITE) return null; // WEC only
   return (
     <div>
       <div className="label mb-1">{tx('Championship')}</div>

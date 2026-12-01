@@ -1,10 +1,10 @@
 # Deploying APEX Engineering
 
-**Status: not deployed. Do not host this app publicly as it is.** Its F1 pages load F1 data in every visitor's browser.
+**Only the [public website](docs/PUBLIC-SITE.md) is hosted** (<https://damianox7.github.io/apex-race-engineering/>): a separate
+build without F1 data. **Do not host the normal build publicly.** Its F1 pages load F1 data in every visitor's browser.
 Formula 1's guidelines do not allow its timing data in apps or on public educational sites, and OpenF1's free tier is
-labelled "Personal use" ([docs/DATA-SOURCES.md](docs/DATA-SOURCES.md#formula-1s-guidelines)). A public site needs their
-permission, or a build without the F1 sources, which does not exist yet. The steps below are for private use, or for
-hosting with permission.
+labelled "Personal use" ([docs/DATA-SOURCES.md](docs/DATA-SOURCES.md#formula-1s-guidelines)). Hosting the normal
+build needs their permission. The steps below are for private use, or for hosting with permission.
 
 ## Build
 
@@ -47,9 +47,9 @@ served from the site itself (`public/fonts/`), so `style-src` and `font-src` nee
 
 ## Hosting options
 
-With the permission described at the top, any static host works (GitHub Pages, Netlify, Cloudflare Pages, S3). For GitHub Pages with Actions, a workflow that
-runs `npm ci && npm run build` and uploads `dist/` with `actions/upload-pages-artifact` is enough. No workflow file is
-included, so that a first push cannot deploy by accident.
+With the permission described at the top, any static host works (GitHub Pages, Netlify, Cloudflare Pages, S3). No workflow
+deploys the normal build. The only deployment workflow, `.github/workflows/site.yml`, is started by hand and deploys
+the website build.
 
 ## Optional cloud server (not deployed)
 
@@ -61,7 +61,8 @@ the site's Content-Security-Policy `connect-src`. Without a server, the site wor
 ## CI
 
 `.github/workflows/browsers.yml` runs unit tests, lint, build and the Playwright suite (Chromium, Firefox, WebKit) on
-`ubuntu-latest` for pushes to `main` and `release-*`, for pull requests, and when started by hand. It deploys nothing.
+`ubuntu-latest` for pushes to `main` and `release-*`, for pull requests, and when started by hand. It deploys nothing. `site.yml` deploys the public website
+([docs/PUBLIC-SITE.md](docs/PUBLIC-SITE.md)).
 
 ## Storage limitations (tell users)
 

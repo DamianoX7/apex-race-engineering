@@ -39,5 +39,6 @@ Start with the project [README](../README.md). Licences and attribution: [DATA_A
 | [REQUEST-CANCELLATION.md](REQUEST-CANCELLATION.md), [PERFORMANCE.md](PERFORMANCE.md) | Request handling and measured performance |
 | [HISTORICAL-DATA.md](HISTORICAL-DATA.md) | Saved historical datasets |
 | [WEC-DATA-SCHEMA.md](WEC-DATA-SCHEMA.md), [WEC-CSV-COMPATIBILITY.md](WEC-CSV-COMPATIBILITY.md) | WEC lap structure and timing-file import |
+| [PUBLIC-SITE.md](PUBLIC-SITE.md) | The public website: what it has, how F1 data is kept out, tests and deployment |
 | [FASTF1-INTEGRATION.md](FASTF1-INTEGRATION.md), [OPENWEC-PROVIDER.md](OPENWEC-PROVIDER.md) | FastF1 import (synthetic only); OpenWEC (its terms; in the code, not in the default build) |
 | [ACCESSIBILITY.md](ACCESSIBILITY.md), [SAFARI-ACCESSIBILITY-VERIFICATION.md](SAFARI-ACCESSIBILITY-VERIFICATION.md), [BROWSER-COMPATIBILITY.md](BROWSER-COMPATIBILITY.md), [BROWSER-VERIFICATION.md](BROWSER-VERIFICATION.md) | Accessibility and browsers, with the manual checklist |

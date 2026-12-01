@@ -14,6 +14,7 @@ import publicJson from '../data/real-validation-public.json';
 import { changesSince, type PublicRecord, type RealRecord, type ValidationRun } from '../data/validationRuns.ts';
 import { wec } from '../data/wec/dataset.ts';
 import { date } from '../lib/format.ts';
+import { SITE } from '../lib/site.ts';
 import { useAsync } from '../lib/useAsync.ts';
 import { t as tx, tn } from '../i18n/index.ts';
 
@@ -70,6 +71,7 @@ export default function ModelValidation() {
       </div>
       <Tabs<Tab> label={tx('Model validation views')} value={tab} onChange={v => setQuery({ tab: v === 'models' ? null : v })}
         tabs={[{ value: 'models', label: 'Models' }, { value: 'real', label: 'Real-data validation' }, { value: 'history', label: 'Automated test runs' }, { value: 'coverage', label: 'Data coverage' }, { value: 'sources', label: 'Data sources' }]} />
+      {SITE && (tab === 'coverage' || tab === 'sources') && <p className="border border-line bg-panel px-3 py-2 text-[12px]">{tx('This describes APEX as a whole. This website loads no F1 data.')}</p>}
       {tab === 'models' && <Models selected={query.get('m')} />}
       {tab === 'real' && <Real selected={query.get('r')} />}
       {tab === 'history' && <History selected={query.get('m')} />}

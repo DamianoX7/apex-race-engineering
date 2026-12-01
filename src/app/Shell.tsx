@@ -5,6 +5,7 @@ import { championshipOf, href, useRoute, type Championship } from './router.ts';
 import { setTheme, useTheme } from './theme.ts';
 import { getStatus, SOURCES, subscribeStatus, type SourceId } from '../lib/fetcher.ts';
 import { clock } from '../lib/format.ts';
+import { REPO_URL, SITE } from '../lib/site.ts';
 import { setLang, t as tx, useLang, tn } from '../i18n/index.ts';
 import { OPENWEC_ENABLED } from '../data/wec/openwecInfo.ts';
 import { PHASE_TEXT, useCloud } from '../storage/cloud.ts';
@@ -108,6 +109,19 @@ function StatusBar({ onMenu }: { onMenu: () => void }) {
   );
 }
 
+/** On every page of the public website: the licence of its WEC data (attribution and changes), and what the website is. */
+function SiteFooter() {
+  const link = 'underline hover:text-text';
+  return (
+    <footer className="space-y-1 border-t border-line px-3 py-3 text-[11px] text-muted lg:px-4">
+      <p>{tx('WEC data: adapted from English Wikipedia articles by Wikipedia contributors; their tables were extracted and restructured.')}{' '}
+        <a className={link} href={href('/wec')}>{tx('Articles and revisions')}</a> · <a className={link} href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noreferrer">CC BY-SA 4.0</a></p>
+      <p>{tx('Unofficial, non-commercial project. Not affiliated with the FIA, the FIA WEC, the ACO, Formula 1, any team or any data provider.')}{' '}
+        <a className={link} href={href('/f1')}>{tx('Why there is no F1 data')}</a> · <a className={link} href={REPO_URL} target="_blank" rel="noreferrer">{tx('Source code')}</a></p>
+    </footer>
+  );
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const route = useRoute();
   const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('apex.nav') === 'collapsed'; } catch { return false; } });
@@ -158,6 +172,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <StatusBar onMenu={() => setDrawer(true)} />
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 p-3 outline-none lg:p-4">{children}</main>
+        {SITE && <SiteFooter />}
       </div>
     </div>
   );

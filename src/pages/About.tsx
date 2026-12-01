@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { PageHeader, Panel, Tag, type DataKind } from '../components/ui.tsx';
-import { SOURCES, type SourceId } from '../lib/fetcher.ts';
+import { SOURCE_IDS, SOURCES } from '../lib/fetcher.ts';
 import { t as tx, tn } from '../i18n/index.ts';
 
 const KINDS: [DataKind, string][] = [
@@ -34,7 +34,7 @@ export default function About() {
       </Panel>
       <Panel title={tx('Data sources')}>
         <ul className="space-y-2">
-          {(Object.keys(SOURCES) as SourceId[]).map(id => (
+          {SOURCE_IDS.map(id => (
             <li key={id}>
               <a className="font-semibold hover:text-cyan hover:underline" href={SOURCES[id].url} target="_blank" rel="noreferrer">{tn(SOURCES[id].name)}</a>
               <span className="text-muted"> · {tn(SOURCES[id].licence)}</span>

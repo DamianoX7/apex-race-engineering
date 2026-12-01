@@ -20,6 +20,7 @@
   "ignorePatterns": [
     "dist",
     "dist-openwec",
+    "dist-site",
     "node_modules",
     "scripts/.cache",
     "public"

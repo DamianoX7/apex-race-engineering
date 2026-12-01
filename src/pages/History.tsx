@@ -17,6 +17,7 @@ import { useDatasets } from '../data/datasets.ts';
 import { datasetStatus } from '../data/provenance.ts';
 import { median } from '../lib/stats.ts';
 import { lapTime } from '../lib/format.ts';
+import { SITE } from '../lib/site.ts';
 import { useAsync } from '../lib/useAsync.ts';
 import { t as tx, tn } from '../i18n/index.ts';
 
@@ -24,19 +25,22 @@ type Tab = 'driver' | 'team' | 'circuit' | 'tyres' | 'events' | 'wec' | 'coverag
 const years = (from: number) => Array.from({ length: currentYear() - from + 1 }, (_, i) => currentYear() - i);
 const pct = (v: number | null, d = 2) => (v === null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(d)} %`);
 
+const TABS = ([{ value: 'driver', label: 'Driver (F1)' }, { value: 'team', label: 'Team and car (F1)' }, { value: 'circuit', label: 'Circuit (F1)' }, { value: 'tyres', label: 'Long-term tyres (F1)' }, { value: 'events', label: 'Race events' }, { value: 'wec', label: 'WEC classes' }, { value: 'coverage', label: 'Data availability' }] satisfies { value: Tab; label: string }[])
+  .filter(t => !SITE || t.value === 'wec' || t.value === 'events');
+
 export default function History() {
   const { query } = useRoute();
-  const tab = (query.get('tab') as Tab) || 'driver';
+  const tab = TABS.find(t => t.value === query.get('tab'))?.value ?? (SITE ? 'wec' : 'driver');
   return (
     <div className="space-y-3">
       <PageHeader title={tx('Historical Analysis')} subtitle={tx('Performance across seasons, events and circuits from the data that actually exists. Missing periods stay empty.')} />
       <Tabs<Tab> label={tx('Historical modules')} value={tab} onChange={v => setQuery({ tab: v })}
-        tabs={[{ value: 'driver', label: 'Driver (F1)' }, { value: 'team', label: 'Team and car (F1)' }, { value: 'circuit', label: 'Circuit (F1)' }, { value: 'tyres', label: 'Long-term tyres (F1)' }, { value: 'events', label: 'Race events' }, { value: 'wec', label: 'WEC classes' }, { value: 'coverage', label: 'Data availability' }]} />
+        tabs={TABS} />
       {tab === 'driver' && <EntityHistory entity="drivers" />}
       {tab === 'team' && <EntityHistory entity="constructors" />}
       {tab === 'circuit' && <CircuitHistory />}
       {tab === 'tyres' && <TyreHistory />}
-      {tab === 'events' && <div className="space-y-3"><F1EventFrequency /><WecEventFrequency /></div>}
+      {tab === 'events' && <div className="space-y-3">{!SITE && <F1EventFrequency />}<WecEventFrequency /></div>}
       {tab === 'wec' && <WecHistory />}
       {tab === 'coverage' && <div className="space-y-3"><CoverageDoc /><SavedHistory /></div>}
       <Limitations ids={tab === 'events' ? ['race-event-frequency'] : tab === 'tyres' ? ['tyre-degradation'] : ['historical-performance']} />

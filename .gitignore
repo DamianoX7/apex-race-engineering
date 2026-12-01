@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-openwec
+dist-site
 .DS_Store
 scripts/.cache
 .env

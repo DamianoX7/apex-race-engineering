@@ -6,6 +6,9 @@ APEX ENGINEERING is a motorsport engineering analysis platform built around real
 Championship data. It provides tools for analysing vehicle performance, driver performance, lap times, telemetry,
 tyres, race strategy, pit stops, stints and endurance race conditions.
 
+**Website:** <https://damianox7.github.io/apex-race-engineering/> has the WEC tools and a synthetic example, and no F1 data
+([docs/PUBLIC-SITE.md](docs/PUBLIC-SITE.md)).
+
 ## Project overview
 
 APEX is a non-commercial portfolio project. Its purpose is to show, in code that can be inspected and results that can be reproduced,
@@ -119,7 +122,8 @@ for non-commercial learning**:
   results, timing data, statistics and audio, and say these "cannot be used in apps". They say limited educational use
   may be acceptable if it is private, but not on websites. APEX plays no team radio for this reason.
 
-Do not host a site that shows F1 data, and do not use that data to sell or promote goods or services, without
+The [public website](docs/PUBLIC-SITE.md) is a separate build without F1 data. Do not host a site that shows F1 data,
+and do not use that data to sell or promote goods or services, without
 permission from Formula 1 and the providers. The MIT licence covers APEX's own code, not the data. This summarises
 published terms (read on 2026-12-01) and is not legal advice; whether private use needs permission is Formula 1's to
 say. Exact quotes and contacts: [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md#formula-1s-guidelines).
@@ -152,7 +156,8 @@ narrative: [docs/VALIDATION-AND-FAILURES.md](docs/VALIDATION-AND-FAILURES.md).
   happens.
 - Public telemetry is coarse (about 3–4 Hz, brake on/off): no brake pressure, tyre temperatures, fuel or GPS distance.
 - Two F1 models failed validation and are marked as failed; tyre trends are not tyre wear.
-- F1 tools are for private, non-commercial learning; a public site needs permission ([Using F1 data](#using-f1-data)).
+- F1 tools are for private, non-commercial learning. A site that shows F1 data needs permission, so the public website
+  has none ([Using F1 data](#using-f1-data)).
 - The optional cloud server is not deployed and not externally reviewed. Accessibility checks by a person (VoiceOver,
   iPhone) are outstanding.
 
@@ -196,11 +201,12 @@ demonstration in the live suite.
 ```bash
 npm test           # unit and integration: models, documented examples, storage, server, generated documents
 npm run e2e        # browser tests in Chromium, Firefox and WebKit with the public APIs blocked
+npm run e2e:site   # the public website: no request to any other address (build first: npm run build)
 npm run e2e:live   # a few workflows against the real public APIs, paced to their limits
 ```
 
-CI runs the unit tests, lint, build, the offline browser suite in three browsers, a 120 MB backup test and the tests of
-the OpenWEC-enabled build (synthetic answers only). What each level proves, and what is checked by a person only:
+CI runs the unit tests, lint, build, the offline browser suite in three browsers, a 120 MB backup test, and the tests
+of the OpenWEC-enabled build (synthetic answers only) and of the public website. What each level proves, and what is checked by a person only:
 [docs/TESTING.md](docs/TESTING.md).
 
 ## Licensing and attribution

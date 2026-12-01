@@ -1,5 +1,6 @@
 // Rate-limited JSON clients with a shared status registry.
 // The status bar and data panels read the registry, so "reachable" is only ever shown after a real response.
+import { SITE } from './site.ts';
 
 export type SourceId = 'openf1' | 'jolpica' | 'multiviewer' | 'wec' | 'openwec';
 
@@ -17,6 +18,9 @@ export const SOURCES: Record<SourceId, { name: string; url: string; covers: stri
   wec: { name: 'WEC dataset', url: 'https://en.wikipedia.org/wiki/FIA_World_Endurance_Championship', covers: 'WEC calendars, entries, race classifications and standings (2024 onwards), a snapshot of Wikipedia built by scripts/fetch-wec.ts', licence: 'Wikipedia text and tables, CC BY-SA 4.0, attributed per article' },
   openwec: { name: 'OpenWEC', url: 'https://openwec.com', covers: 'WEC seasons, events, sessions, classifications and drivers, open to anyone; per-car laps with sectors and pit flags, stints and caution periods with an API key, for the key holder’s own analysis (2012 onwards)', licence: 'Written terms from OpenWEC (2026-12-01): results computed from its data may be published with attribution, its raw responses may not. Source data: Al Kamel Systems public timing exports. Not in the default APEX build' },
 };
+
+/** The sources this build can use, for lists of sources: on the public website only the WEC snapshot. */
+export const SOURCE_IDS = (Object.keys(SOURCES) as SourceId[]).filter(id => !SITE || id === 'wec');
 
 const status: Record<SourceId, SourceStatus> = {
   openf1: { state: 'idle', requests: 0 },
@@ -68,6 +72,8 @@ export function newRouteScope(graceMs = 500) {
 }
 
 export function createClient(source: SourceId, base: string, limits: Limits, opts: { emptyOn404?: boolean; headers?: Record<string, string>; timeoutMs?: number } = {}) {
+  // The public website never asks a provider for data, whichever page or stored report tries to.
+  if (SITE) return function refuse<T>(_path: string, _signal?: AbortSignal): Promise<T> { return Promise.reject(new Error('This website loads no data from other providers.')); };
   const sent: number[] = [];
   type Entry = { promise: Promise<unknown>; ctrl: AbortController; users: number; done: boolean };
   const cache = new Map<string, Entry>();

@@ -6,6 +6,8 @@ import { defineConfig, devices } from '@playwright/test';
 // Builds made with VITE_OPENWEC=1 (npm run e2e:openwec): served from dist-openwec on their own port and tested with
 // synthetic OpenWEC answers only. Off unless that script sets APEX_E2E_OPENWEC.
 const openwecBuild = process.env.APEX_E2E_OPENWEC === '1';
+// The public website (npm run e2e:site): served from dist-site under the path GitHub Pages uses. Off unless APEX_E2E_SITE is set.
+const siteBuild = process.env.APEX_E2E_SITE === '1', siteUrl = 'http://127.0.0.1:4176/apex-race-engineering/';
 const browsers = [['chromium', devices['Desktop Chrome']], ['firefox', devices['Desktop Firefox']], ['webkit', devices['Desktop Safari']]] as const;
 
 export default defineConfig({
@@ -22,11 +24,13 @@ export default defineConfig({
     // The same server serving the built app from its own origin (cookie sessions, strict CSP).
     { command: 'node server/index.ts', url: 'http://127.0.0.1:8789/api/health', reuseExistingServer: false, env: { PORT: '8789', APEX_DB: ':memory:', APEX_STATIC_DIR: 'dist', APEX_ALLOWED_ORIGINS: '' } },
     ...(openwecBuild ? [{ command: 'npx vite preview --outDir dist-openwec --host 127.0.0.1 --port 4175 --strictPort', url: 'http://127.0.0.1:4175/', reuseExistingServer: false }] : []),
+    ...(siteBuild ? [{ command: 'npx vite preview --outDir dist-site --base /apex-race-engineering/ --host 127.0.0.1 --port 4176 --strictPort', url: siteUrl, reuseExistingServer: false }] : []),
   ],
   projects: [
-    ...browsers.map(([name, device]) => ({ name, use: { ...device }, testIgnore: /live\.spec\.ts|openwec-enabled\.spec\.ts/ })),
+    ...browsers.map(([name, device]) => ({ name, use: { ...device }, testIgnore: /live\.spec\.ts|openwec-enabled\.spec\.ts|site\.spec\.ts/ })),
     // Real APIs: a failure can't be replayed later, so its trace (requests, status codes, page) is kept.
     ...browsers.map(([name, device]) => ({ name: `live-${name}`, use: { ...device, trace: 'retain-on-failure' as const }, testMatch: /live\.spec\.ts/ })),
     ...(openwecBuild ? browsers.map(([name, device]) => ({ name: `openwec-${name}`, use: { ...device, baseURL: 'http://127.0.0.1:4175/' }, testMatch: /openwec-enabled\.spec\.ts/ })) : []),
+    ...(siteBuild ? browsers.map(([name, device]) => ({ name: `site-${name}`, use: { ...device, baseURL: siteUrl }, testMatch: /site\.spec\.ts/ })) : []),
   ],
 });

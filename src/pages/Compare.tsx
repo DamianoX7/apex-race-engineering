@@ -17,17 +17,18 @@ import { pitStops } from '../data/wec/timing.ts';
 import { markStage } from '../data/workflow.ts';
 import { fingerprint } from '../lib/fingerprint.ts';
 import { date, lapTime, ms } from '../lib/format.ts';
+import { SITE } from '../lib/site.ts';
 import { useAsync } from '../lib/useAsync.ts';
 import { t as tx, tn } from '../i18n/index.ts';
 
 type Kind = 'f1-classification' | 'f1-laps' | 'f1-pits' | 'wec-classification' | 'wec-files';
-const KINDS: { value: Kind; label: string; championship: 'f1' | 'wec' }[] = [
+const KINDS = ([
   { value: 'f1-classification', label: 'F1 classification · OpenF1 vs Jolpica', championship: 'f1' },
   { value: 'f1-laps', label: 'F1 lap times and positions · OpenF1 vs Jolpica', championship: 'f1' },
   { value: 'f1-pits', label: 'F1 pit stops · OpenF1 vs Jolpica', championship: 'f1' },
   { value: 'wec-classification', label: 'WEC classification · imported timing vs Wikipedia', championship: 'wec' },
   { value: 'wec-files', label: 'WEC · two imported timing files', championship: 'wec' },
-];
+] satisfies { value: Kind; label: string; championship: 'f1' | 'wec' }[]).filter(k => !SITE || k.championship === 'wec');
 type Side = { source: string; championship: string; season: number | null; event: string; session: string; retrievedAt: string; version: string; fields: string[]; reliability: string; records: Rec[] };
 type Result = { a: Side; b: Side; fields: Field[]; compat: { ok: boolean; reasons: string[] }; notes: string[]; cmp: Comparison | null; main: string; availability?: { status: AvailStatus; reasons: string[]; probes: Probe[]; supported: { sessions: string[]; note: string } } };
 
@@ -171,7 +172,7 @@ export default function Compare() {
   const { query } = useRoute();
   const p = useParams();
   const { metas } = useDatasets();
-  const kind = (query.get('kind') as Kind) || 'f1-classification';
+  const kind = KINDS.find(k => k.value === query.get('kind'))?.value ?? KINDS[0].value;
   const isF1 = kind.startsWith('f1');
   const files = metas.filter(m => m.kind === 'imported-file' && m.championship === 'wec' && m.validation?.status !== 'INVALID');
   const drivers = useAsync(sig => (isF1 && p.s ? sessionBasics(p.s, sig).then(b => b.drivers) : Promise.resolve([])), [isF1, p.s]);
