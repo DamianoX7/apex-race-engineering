@@ -52,6 +52,8 @@ npm run e2e:site      # builds the website again and tests it in Chromium, Firef
 ```
 
 `.github/workflows/site.yml` deploys the website. It is started by hand, runs only in the public repository, and uploads
-the `dist-site/` that has just passed its tests. Never host `dist/`: `scripts/public-check.test.ts` fails if a workflow
+the `dist-site/` that has just passed its tests. After deploying, it runs the same website tests against the live address
+in Chromium, Firefox and WebKit (`APEX_SITE_URL=<address> npx playwright test --project=site-chromium` does the same
+locally; the check of the local build files is skipped). Never host `dist/`: `scripts/public-check.test.ts` fails if a workflow
 could deploy anything else. GitHub Pages serves the website; APEX has no analytics or accounts there, and imported files
 and reports stay in the visitor's browser.

@@ -54,7 +54,7 @@ claimed.
 
 | Model or output | Why |
 | --- | --- |
-| WEC timing parser, WEC stints, WEC strategy | No genuine WEC timing export is available, and this release uses no OpenWEC laps; synthetic files only |
+| WEC timing parser, WEC strategy | No genuine WEC timing export is available; synthetic files only (WEC stints: checked against OpenWEC's own segmentation only, below) |
 | Provider comparison (OpenF1 vs FastF1) | FastF1 needs an F1TV subscription the project does not have; synthetic export only |
 | Driver style, performance index | No public reference exists for "driving style" or a constructed index |
 | F1 stationary pit time | No independent source publishes it |
@@ -66,14 +66,22 @@ F1 strategy (no out-of-sample backtest), the F1 clean-lap filter, WEC race analy
 and Full Course Yellow are not distinguished), historical performance, race event frequency, telemetry quality, and
 the classification, pit-stop and position comparisons of the Source Comparison page.
 
-## Removed from this release
+## OpenWEC (published again on 2026-12-02)
 
-Earlier development versions (0.8–0.9) also validated a WEC data integration against OpenWEC, an unofficial API. There
-was no permission to publish anything computed from it, so those results were removed. OpenWEC's written terms
-(2026-12-01) now allow computed results with attribution, but this release still has none
-([DATA-SOURCES.md](DATA-SOURCES.md)). One of those checks, lap times against the
-classified race time, did not meet its pass rule; the adapter must not be treated as validated if it is
-enabled. Timing data via the OpenWEC API (openwec.com). Source data: Al Kamel Systems public timing exports.
+Development versions 0.8–0.9 validated APEX's WEC data integration against OpenWEC, an unofficial API, on the eight
+WEC 2025 races. Without permission those results were removed from 1.0; OpenWEC's written terms (2026-12-01) allow
+computed results with attribution, and the owner published them on 2026-12-02 ([DATA-SOURCES.md](DATA-SOURCES.md)):
+
+- **Lap completeness:** all 314 cars have exactly the laps the classification counts (rule ≥ 98 %). Laps and
+  classification come from the same provider, so this is consistency, not independent truth.
+- **Lap times against the classified race time: FAILED.** 251 of 277 classified cars within 1 s (90.6 %, rule ≥ 95 %).
+  Every one of the 26 was traced ([OPENWEC-RACE-TIME-INVESTIGATION.md](OPENWEC-RACE-TIME-INVESTIGATION.md)): 23 are
+  differences in the classified time (penalties likely, not verified) and 3 are long stops the lap times leave out. The
+  rule was not changed, so `openwec-adapter` stays VALIDATION FAILED: take race times from the classification.
+- **Stint boundaries:** all 4,330 of OpenWEC's stints match an APEX stint (rule ≥ 95 %; 96.7 % before laps OpenWEC
+  sends twice were dropped). Both segment the same laps: `wec-stints` is VALIDATED WITH LIMITATIONS.
+
+Timing data via the OpenWEC API (openwec.com). Source data: Al Kamel Systems public timing exports.
 
 ## Unresolved
 

@@ -42,7 +42,7 @@ test('an OpenWEC session processed by adapter 1.0.0 is flagged where its provena
   // Its laps, or results from them, are on these pages also in the default build; each names OpenWEC and Al Kamel Systems.
   for (const path of ['#/wec/timing', '#/tools/laps?c=wec', '#/tools/tyres?c=wec', '#/analysis/history?tab=events']) {
     await page.goto(path);
-    await expect(page.getByText(OPENWEC_ATTRIBUTION)).toBeVisible();
+    await expect(page.getByText(OPENWEC_ATTRIBUTION, { exact: true }).first()).toBeVisible();
   }
   expect(errors).toEqual([]);
 });

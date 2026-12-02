@@ -1,6 +1,7 @@
 // Public-repository checks (APEX 1.0): run with npm test, in CI, and in the exported public repository.
-// No secrets, credentials or personal e-mail addresses in tracked files; nothing derived from OpenWEC (its terms now allow
-// computed results with attribution, but the owner has not decided to publish any); every relative link in the Markdown documentation resolves.
+// No secrets, credentials or personal e-mail addresses in tracked files; from OpenWEC only computed results, with its
+// attribution (its written terms of 2026-12-01; published by the owner's decision of 2026-12-02), never its raw data;
+// every relative link in the Markdown documentation resolves.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -33,12 +34,16 @@ test('no personal e-mail addresses (only GitHub noreply and synthetic example ad
   assert.deepEqual(hits, []);
 });
 
-test('nothing derived from OpenWEC is included', () => {
+test('from OpenWEC only computed results, with the attribution, and none of its raw data', () => {
+  // The 0.9 investigation file repeats OpenWEC's values per car, and the cache holds its responses: neither is published.
   assert.equal(existsSync(join(root, 'src/data/openwec-totaltime-investigation.json')), false);
-  const records = JSON.parse(text(existsSync(join(root, PRIVATE_RECORDS)) ? PRIVATE_RECORDS : 'src/data/real-validation-public.json')) as { id: string; model: string; method: string; dataset?: { description: string } }[];
-  assert.deepEqual(records.filter(r => r.model === 'openwec-adapter' || r.model === 'wec-stints' || /openwec/i.test(`${r.dataset?.description} ${r.method}`)).map(r => r.id), []);
-  const removed = /real-20261119210047-wec-|real-20261122065653-|openwec-totaltime-investigation|validate-openwec|investigate-openwec/;
-  assert.deepEqual(textFiles.filter(f => f !== 'scripts/public-check.test.ts' && removed.test(text(f))), []);
+  assert.deepEqual(tracked.filter(f => f.startsWith('scripts/.cache/') || /openwec.*\.(json|ndjson)$/i.test(f) && f !== 'src/data/real-validation-public.json'), []);
+  const attribution = 'Timing data via the OpenWEC API (openwec.com). Source data: Al Kamel Systems public timing exports.';
+  const records = JSON.parse(text('src/data/real-validation-public.json')) as { id: string; dataset?: { description: string } }[];
+  assert.equal(records.filter(r => r.dataset?.description.includes('OpenWEC')).length, 6);
+  for (const f of ['docs/MODEL-VALIDATION-REPORT.md', 'docs/OPENWEC-RACE-TIME-INVESTIGATION.md']) assert.ok(text(f).includes(attribution), f);
+  // Raw values the investigation once quoted: lap sums, classified times and times of day.
+  assert.deepEqual(publicText.filter(f => /25,410\.734|36,110\.175|21,772\.832|86,662\.255|16:58:09\.936/.test(text(f))), []);
 });
 
 // Hosting the normal build would show F1 data to visitors (DEPLOYMENT.md), so only the website build may be deployed.
@@ -79,7 +84,8 @@ test('no public file holds a withheld figure', { skip: !existsSync(join(root, WI
 });
 
 test('no public file holds a record scope or dataset fingerprint', { skip: !existsSync(join(root, PRIVATE_RECORDS)) && 'private records are not in the public export' }, () => {
-  const records = JSON.parse(text(PRIVATE_RECORDS)) as { id: string; scope: string; dataset: { sha256: string } }[];
+  // Records made from OpenWEC data are public in full (computed results; OpenWEC's written terms of 2026-12-01).
+  const records = (JSON.parse(text(PRIVATE_RECORDS)) as { id: string; scope: string; dataset: { description: string; sha256: string } }[]).filter(r => !r.dataset.description.includes('OpenWEC'));
   // Scopes are written by APEX; only those with counts (a number other than a year) carry OpenF1-derived figures.
   const counted = (s: string) => /\b\d/.test(s.replace(/\b20\d\d\b/g, ''));
   const hits = publicText.flatMap(f => { const t = text(f); return records.filter(r => (counted(r.scope) && t.includes(r.scope)) || t.includes(r.dataset.sha256.slice(0, 16))).map(r => `${f}: ${r.id}`); });

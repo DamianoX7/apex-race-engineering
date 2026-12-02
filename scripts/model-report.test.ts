@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { AVAILABLE, evidence, FULL_REPORT_PATH, INDEX_PATH, readPrivateRecords, readRecords, renderIndex, renderReport, REPORT_PATH } from './model-report.ts';
 import { MODELS, VALIDATION } from '../src/analysis/models.ts';
+import { isOpenWecRecord } from '../src/data/validationRuns.ts';
 
 test('docs/MODEL-VALIDATION-REPORT.md is up to date with models.ts and the recorded comparisons', () => {
   assert.equal(readFileSync(REPORT_PATH, 'utf8'), renderReport(readRecords()), 'run npm run docs:models');
@@ -46,9 +47,11 @@ test('the public index is the private records reduced to their public fields', {
   assert.ok(existsSync(FULL_REPORT_PATH) && readFileSync(FULL_REPORT_PATH, 'utf8') === renderReport(full!, true), 'run npm run docs:models');
 });
 
-test('the public report and index hold no dataset, scope, metric, limitation or commit of a record', () => {
+// Records made from OpenWEC data keep their dataset, scope, metrics and limitations (OpenWEC's written terms of 2026-12-01).
+test('the public report and index hold no commit, and no dataset, scope, metric or limitation of an OpenF1 record', () => {
   const text = renderReport(readRecords());
-  for (const r of readRecords()) assert.deepEqual(Object.keys(r).filter(k => ['dataset', 'scope', 'metrics', 'limitations', 'commit'].includes(k)), [], r.id);
-  assert.doesNotMatch(text, /commit|SHA-256 `/);
-  if (full) for (const r of full) { assert.ok(!text.includes(r.scope), r.id); assert.ok(!text.includes(r.dataset.sha256.slice(0, 16)), r.id); }
+  for (const r of readRecords()) assert.deepEqual(Object.keys(r).filter(k => [...(isOpenWecRecord(r) ? [] : ['dataset', 'scope', 'metrics', 'limitations']), 'commit'].includes(k)), [], r.id);
+  assert.equal(readRecords().filter(isOpenWecRecord).length, 6);
+  assert.doesNotMatch(text, /commit/);
+  if (full) for (const r of full.filter(x => !isOpenWecRecord(x))) { assert.ok(!text.includes(r.scope), r.id); assert.ok(!text.includes(r.dataset.sha256.slice(0, 16)), r.id); }
 });

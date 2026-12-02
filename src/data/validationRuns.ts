@@ -44,13 +44,16 @@ export type RealRecord = {
 /**
  * The fields of a record that the public copy carries (src/data/real-validation-public.json): APEX's own question, rule,
  * method and result. Datasets, scopes, metrics, limitations and commits stay in the private file, because they are
- * derived from OpenF1 data whose redistribution terms are not confirmed.
+ * derived from OpenF1 data whose redistribution terms are not confirmed. Records made from OpenWEC data also keep their
+ * dataset, scope, metrics and limitations: OpenWEC's written terms (2026-12-01) allow computed results with its attribution.
  */
 export const PUBLIC_RECORD_FIELDS = ['id', 'date', 'appVersion', 'command', 'model', 'modelVersion', 'component', 'question', 'reference', 'method', 'rule', 'justification', 'result'] as const;
-export type PublicRecord = Pick<RealRecord, typeof PUBLIC_RECORD_FIELDS[number]>;
+export type PublicRecord = Pick<RealRecord, typeof PUBLIC_RECORD_FIELDS[number]> & Partial<Pick<RealRecord, 'dataset' | 'scope' | 'metrics' | 'limitations'>>;
+export const isOpenWecRecord = (r: Pick<RealRecord, 'dataset'> | Partial<Pick<RealRecord, 'dataset'>>) => !!r.dataset?.description.includes('OpenWEC');
 export const publicRecord = (r: RealRecord): PublicRecord => ({
-  ...Object.fromEntries(PUBLIC_RECORD_FIELDS.map(k => [k, r[k]])) as PublicRecord,
+  ...Object.fromEntries(PUBLIC_RECORD_FIELDS.map(k => [k, r[k]])) as Pick<RealRecord, typeof PUBLIC_RECORD_FIELDS[number]>,
   component: r.component.replace(/ [\d.]+ m\/s² (?=\(calibrated)/, ' '), // a threshold fitted to OpenF1 data; its result stays
+  ...(isOpenWecRecord(r) && { dataset: r.dataset, scope: r.scope, metrics: r.metrics, limitations: r.limitations }),
 });
 export function appendRecords(list: RealRecord[], add: RealRecord[]): RealRecord[] {
   for (const r of add) if (list.some(x => x.id === r.id)) throw new Error(`Record ${r.id} already exists; records are never replaced.`);

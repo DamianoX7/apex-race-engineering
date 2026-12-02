@@ -28,7 +28,7 @@ number in them is what the actual function returns for those inputs, checked by
 | 5 | [Telemetry distance and time delta](#5-telemetry-distance-and-time-delta) | 1.0.0 | VALIDATION FAILED |
 | 6 | [Braking point](#6-braking-point) (part of corner analysis) | 1.1.0 | VALIDATION FAILED |
 | 7 | [F1 pit stops](#7-f1-pit-stops) | 1.0.0 | VALIDATED WITH LIMITATIONS |
-| 8 | [WEC stints and driving time](#8-wec-stints-and-driving-time) | 1.0.0 | DATA NOT AVAILABLE |
+| 8 | [WEC stints and driving time](#8-wec-stints-and-driving-time) | 1.0.0 | VALIDATED WITH LIMITATIONS |
 | 9 | [WEC stop loss, stint spread and caution impact](#9-wec-stop-loss-stint-spread-and-caution-impact) | 1.0.0 | NOT VALIDATED |
 
 ## 1. Engineering performance index
@@ -349,7 +349,7 @@ same upstream timing, not an independent measurement; stationary time has no ind
 
 **Inputs and sources.** The processed laps of an imported timing file (car, driver, lap, lap time, elapsed time,
 pit-in flag, pit time, flag at the finish line). On the owner's computer it can also be an OpenWEC
-session; this release has no result from one ([OPENWEC-PROVIDER.md](OPENWEC-PROVIDER.md)).
+session ([OPENWEC-PROVIDER.md](OPENWEC-PROVIDER.md)); the validation below used OpenWEC data.
 
 **Formulation and steps.**
 
@@ -366,8 +366,11 @@ session; this release has no result from one ([OPENWEC-PROVIDER.md](OPENWEC-PROV
 
 **Output.** MEASURED lap and pit-lane times as recorded in the file; DERIVED stints and driving times.
 
-**Validation.** DATA NOT AVAILABLE: tested on synthetic timing files with known stints, stops and driver changes; no
-genuine timing export is available, and this release has no result computed from OpenWEC data.
+**Validation.** VALIDATED WITH LIMITATIONS: on OpenWEC API data for the eight WEC 2025 races, all 4,330 of OpenWEC's
+stints match an APEX stint exactly (rule ≥ 95 %). Both segment the same laps, so this is consistency between two
+methods, not an independent truth; no genuine timing export has been tested. Synthetic timing files with known stints,
+stops and driver changes test the implementation. Timing data via the OpenWEC API (openwec.com). Source data: Al Kamel
+Systems public timing exports.
 
 **Limitations.** Tyre compounds and changes, stationary and refuelling times are not in timing data.
 

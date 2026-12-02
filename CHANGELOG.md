@@ -3,6 +3,14 @@
 All versions were developed in November 2026. Detailed reports of the development versions are kept in the private
 development repository; this file summarises what each version added.
 
+## Unreleased (2026-12-02)
+
+- **OpenWEC validation results published** (owner's decision), under OpenWEC's written terms of 2026-12-01 and with its
+  attribution: the six validation records of 0.8–0.9 (lap completeness 314 of 314 cars, race-time sums 251 of 277 cars
+  within 1 s, stint boundaries 4,330 of 4,330) and the race-time investigation, with computed differences only. The
+  model statuses return to what that evidence shows: `openwec-adapter` VALIDATION FAILED, `wec-stints` VALIDATED WITH
+  LIMITATIONS. No OpenWEC data or response is included, and the default build still makes no OpenWEC requests.
+
 ## 1.0.0 — portfolio release
 
 - **Data rights:** every source's terms reviewed ([docs/DATA-SOURCES.md](docs/DATA-SOURCES.md)). OpenWEC's licensing

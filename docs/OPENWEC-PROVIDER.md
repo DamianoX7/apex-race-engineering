@@ -45,13 +45,14 @@ have not been found, so the rights to the source data remain an open question, w
 - **Attribution:** shown with every stored OpenWEC session's laps (WEC Timing, lap analysis, tyres, observed SC/FCY
   periods), in the OpenWEC panel, and in reports (page, print, CSV and JSON), word for word in both languages.
 - **Responses** stay in the browser's storage and the git-ignored `scripts/.cache`.
-- **This release publishes no OpenWEC data and no figure computed from it.** The terms allow results, but publishing
-  figures is the owner's decision. The one result it mentions is the failed check below; the attribution above covers
-  it and is repeated where the result is described. Development versions 0.8 and 0.9 used the endpoints that work without a key before the
-  licence statement had been noticed (only a `termsOfService` field had been checked, and there is none); that evidence
-  stays in the private development repository.
-- **Model status:** `openwec-adapter` is DATA NOT AVAILABLE (no result in this release; a development check of lap
-  times against the classified race time did not meet its pass rule).
+- **Published results (owner's decision, 2026-12-02):** the figures computed from OpenWEC data in development
+  versions 0.8 and 0.9, with the attribution: six validation records (lap completeness, race-time sums, stint
+  boundaries; [MODEL-VALIDATION-REPORT.md](MODEL-VALIDATION-REPORT.md)) and the race-time investigation
+  ([OPENWEC-RACE-TIME-INVESTIGATION.md](OPENWEC-RACE-TIME-INVESTIGATION.md)). No OpenWEC data or response is published.
+  Those versions used the endpoints that work without a key before the licence statement had been noticed (only a
+  `termsOfService` field had been checked, and there is none).
+- **Model status:** `openwec-adapter` is VALIDATION FAILED: lap data is complete against the classification, but lap
+  times do not add up to the classified race time for 26 of 277 cars (rule: at most 5 %).
 
 ## Local use
 

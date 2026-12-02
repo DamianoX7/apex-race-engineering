@@ -149,12 +149,12 @@ records only the flag at the finish line.
 
 Choose **Create report**. Expected: *Stint analysis · #901 TEST TEAM A*, status REPRODUCIBLE, provenance VALIDATED
 USER DATA (`synthetic-timing.csv · e3f535b5d0b0`, imported file, VALID), models WEC timing parser and validation 1.1.0
-and WEC stint segmentation 1.0.0, both DATA NOT AVAILABLE.
+(DATA NOT AVAILABLE) and WEC stint segmentation 1.0.0 (VALIDATED WITH LIMITATIONS, on OpenWEC API data).
 
 ![The WEC demonstration after importing the synthetic file](images/wec-timing.png)
 
-**Limitations of this demonstration.** The data is invented; the WEC models are DATA NOT AVAILABLE or NOT VALIDATED
-because no genuine timing file is available and this release uses no OpenWEC laps; real files may use layouts the parser refuses.
+**Limitations of this demonstration.** The data is invented; no WEC model is validated on a genuine timing file,
+because none is available (stint segmentation is checked only against OpenWEC's own segmentation); real files may use layouts the parser refuses.
 
 ## 4. Automated checks of these demonstrations
 

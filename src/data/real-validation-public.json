@@ -75,6 +75,237 @@
   "result": "PASSED"
  },
  {
+  "id": "real-20261119210047-wec-lapcount",
+  "date": "2026-11-19T21:00:47.169Z",
+  "appVersion": "0.7.0",
+  "command": "npm run validation:openwec -- 2025",
+  "model": "openwec-adapter",
+  "modelVersion": "1.0.0",
+  "component": "Lap completeness against the classification",
+  "question": "Does the lap data APEX reads from OpenWEC hold every lap the classification says each car completed, once?",
+  "reference": "The classification (laps completed) of the same races, a separately published OpenWEC resource",
+  "method": "Distinct lap numbers per car in the per-car lap data, transformed by openwec-adapter@1.0.0, against laps_completed.",
+  "rule": "≥ 98 % of cars have exactly as many distinct laps as the classification.",
+  "justification": "Stint lengths, driving times and pit-stop counts are counted from the laps; a missing or extra lap changes them. The margin allows a few cars whose laps the classification counts differently.",
+  "result": "PASSED",
+  "dataset": {
+   "description": "WEC 2025 races from OpenWEC’s public endpoints: 8 races, 314 cars, 67924 laps. API data (unofficial provider, upstream not published), not a timing file.",
+   "sessions": [
+    {
+     "key": 752,
+     "label": "2025 LOSAIL Race"
+    },
+    {
+     "key": 762,
+     "label": "2025 IMOLA Race"
+    },
+    {
+     "key": 772,
+     "label": "2025 SPA FRANCORCHAMPS Race"
+    },
+    {
+     "key": 789,
+     "label": "2025 LE MANS Race"
+    },
+    {
+     "key": 799,
+     "label": "2025 SAO PAULO Race"
+    },
+    {
+     "key": 809,
+     "label": "2025 CIRCUIT OF THE AMERICAS Race"
+    },
+    {
+     "key": 819,
+     "label": "2025 FUJI SPEEDWAY Race"
+    },
+    {
+     "key": 829,
+     "label": "2025 BAHRAIN INTERNATIONAL CIRCUIT Race"
+    }
+   ],
+   "responses": 339,
+   "sha256": "f1db621670974ece3e24ce38145616f3729fbd9ff9df37761287a0c4d9996506"
+  },
+  "scope": "WEC 2025, races only.",
+  "metrics": {
+   "cars": 314,
+   "matching": 314,
+   "share": 1,
+   "mismatches": []
+  },
+  "limitations": [
+   "Laps and classification come from the same provider; agreement shows consistency, not that the provider copied the official timing correctly.",
+   "Practice, qualifying and other seasons are not covered."
+  ]
+ },
+ {
+  "id": "real-20261119210047-wec-totaltime",
+  "date": "2026-11-19T21:00:47.169Z",
+  "appVersion": "0.7.0",
+  "command": "npm run validation:openwec -- 2025",
+  "model": "openwec-adapter",
+  "modelVersion": "1.0.0",
+  "component": "Lap times against the classified race time",
+  "question": "Do the lap times of each classified car add up to its classified race time?",
+  "reference": "The classification (total time) of the same races, a separately published OpenWEC resource",
+  "method": "Sum of the lap times of each distinct lap, for classified cars whose lap count matches, minus total_time_s.",
+  "rule": "|difference| ≤ 1 s for ≥ 95 % of those cars.",
+  "justification": "Lap times that do not add up to the race time mean laps are missing, duplicated or mis-timed, which would bias pace, stint and pit analyses. 1 s covers rounding of three-decimal lap times over a race; the share leaves room for time penalties added to classified times.",
+  "result": "FAILED",
+  "dataset": {
+   "description": "WEC 2025 races from OpenWEC’s public endpoints: 8 races, 314 cars, 67924 laps. API data (unofficial provider, upstream not published), not a timing file.",
+   "sessions": [
+    {
+     "key": 752,
+     "label": "2025 LOSAIL Race"
+    },
+    {
+     "key": 762,
+     "label": "2025 IMOLA Race"
+    },
+    {
+     "key": 772,
+     "label": "2025 SPA FRANCORCHAMPS Race"
+    },
+    {
+     "key": 789,
+     "label": "2025 LE MANS Race"
+    },
+    {
+     "key": 799,
+     "label": "2025 SAO PAULO Race"
+    },
+    {
+     "key": 809,
+     "label": "2025 CIRCUIT OF THE AMERICAS Race"
+    },
+    {
+     "key": 819,
+     "label": "2025 FUJI SPEEDWAY Race"
+    },
+    {
+     "key": 829,
+     "label": "2025 BAHRAIN INTERNATIONAL CIRCUIT Race"
+    }
+   ],
+   "responses": 339,
+   "sha256": "f1db621670974ece3e24ce38145616f3729fbd9ff9df37761287a0c4d9996506"
+  },
+  "scope": "WEC 2025, classified cars whose lap count matches.",
+  "metrics": {
+   "cars": 277,
+   "within": 251,
+   "share": 0.9061371841155235,
+   "maxAbs": 10699.441000000024,
+   "p90Abs": 5.820766091346741e-11,
+   "outside": [
+    "LOSAIL #60: -10699.441 s",
+    "IMOLA #50: -45.000 s",
+    "IMOLA #61: -5.000 s",
+    "SPA FRANCORCHAMPS #83: -5225.874 s",
+    "LE MANS #93: -5.000 s",
+    "LE MANS #15: -4504.298 s",
+    "SAO PAULO #60: -40.000 s",
+    "CIRCUIT OF THE AMERICAS #5: -5.000 s",
+    "CIRCUIT OF THE AMERICAS #15: -45.000 s",
+    "CIRCUIT OF THE AMERICAS #36: -5.000 s",
+    "CIRCUIT OF THE AMERICAS #54: -5.000 s",
+    "CIRCUIT OF THE AMERICAS #88: -10.000 s",
+    "CIRCUIT OF THE AMERICAS #31: -45.000 s",
+    "CIRCUIT OF THE AMERICAS #78: -45.000 s",
+    "CIRCUIT OF THE AMERICAS #61: -45.000 s",
+    "FUJI SPEEDWAY #94: -53.000 s",
+    "FUJI SPEEDWAY #50: -58.000 s",
+    "FUJI SPEEDWAY #51: -53.000 s",
+    "FUJI SPEEDWAY #21: -5.000 s",
+    "FUJI SPEEDWAY #54: -5.000 s"
+   ]
+  },
+  "limitations": [
+   "Same provider for laps and classification.",
+   "Cars with a lap-count mismatch are left out here (they fail the previous check)."
+  ]
+ },
+ {
+  "id": "real-20261119210047-wec-stints",
+  "date": "2026-11-19T21:00:47.169Z",
+  "appVersion": "0.7.0",
+  "command": "npm run validation:openwec -- 2025",
+  "model": "wec-stints",
+  "modelVersion": "1.0.0",
+  "component": "Stint boundaries against OpenWEC’s segmentation",
+  "question": "Does APEX split each car’s race into the same stints as OpenWEC does from the same laps?",
+  "reference": "OpenWEC /stints for the same sessions (its own segmentation of the same lap data; not independent)",
+  "method": "Each OpenWEC stint counts as matched when an APEX stint of the same car has the same first and last lap.",
+  "rule": "≥ 95 % of OpenWEC stints matched exactly.",
+  "justification": "Stint tables, driving times and stint pace depend on where stints start and end; two readings of pit-lane crossings and driver changes should agree on almost every stint.",
+  "result": "PASSED",
+  "dataset": {
+   "description": "WEC 2025 races from OpenWEC’s public endpoints: 8 races, 314 cars, 67924 laps. API data (unofficial provider, upstream not published), not a timing file.",
+   "sessions": [
+    {
+     "key": 752,
+     "label": "2025 LOSAIL Race"
+    },
+    {
+     "key": 762,
+     "label": "2025 IMOLA Race"
+    },
+    {
+     "key": 772,
+     "label": "2025 SPA FRANCORCHAMPS Race"
+    },
+    {
+     "key": 789,
+     "label": "2025 LE MANS Race"
+    },
+    {
+     "key": 799,
+     "label": "2025 SAO PAULO Race"
+    },
+    {
+     "key": 809,
+     "label": "2025 CIRCUIT OF THE AMERICAS Race"
+    },
+    {
+     "key": 819,
+     "label": "2025 FUJI SPEEDWAY Race"
+    },
+    {
+     "key": 829,
+     "label": "2025 BAHRAIN INTERNATIONAL CIRCUIT Race"
+    }
+   ],
+   "responses": 339,
+   "sha256": "f1db621670974ece3e24ce38145616f3729fbd9ff9df37761287a0c4d9996506"
+  },
+  "scope": "WEC 2025, races with OpenWEC stints.",
+  "metrics": {
+   "stints": 4330,
+   "matched": 4188,
+   "share": 0.9672055427251732,
+   "examples": [
+    "LOSAIL #009 stint 6: OpenWEC laps 95–125",
+    "LOSAIL #009 stint 6: OpenWEC laps 95–125",
+    "LOSAIL #009 stint 7: OpenWEC laps 126–142",
+    "LOSAIL #009 stint 7: OpenWEC laps 126–142",
+    "LOSAIL #009 stint 13: OpenWEC laps 255–282",
+    "LOSAIL #009 stint 13: OpenWEC laps 255–282",
+    "LOSAIL #009 stint 14: OpenWEC laps 283–295",
+    "LOSAIL #009 stint 14: OpenWEC laps 283–295",
+    "LE MANS #009 stint 7: OpenWEC laps 73–84",
+    "LE MANS #009 stint 7: OpenWEC laps 73–84",
+    "LE MANS #009 stint 8: OpenWEC laps 85–96",
+    "LE MANS #009 stint 8: OpenWEC laps 85–96"
+   ]
+  },
+  "limitations": [
+   "OpenWEC segments the same laps, so agreement is consistency between two methods, not a check against an independent truth.",
+   "Definitions may differ (driver changes, drive-throughs, the final stint)."
+  ]
+ },
+ {
   "id": "real-20261120030342-alignment08",
   "date": "2026-11-20T03:03:42.997Z",
   "appVersion": "0.7.0",
@@ -133,6 +364,224 @@
   "rule": "Supported range = the horizons, nearest first, in which the model beats constant pace in more than half of the stints, stopping at the first one where it does not. PASSED if that range reaches at least 3 laps ahead.",
   "justification": "A prediction is only worth showing where it beats the simplest alternative on unseen laps; beyond that range the app should say the data does not support it.",
   "result": "PASSED"
+ },
+ {
+  "id": "real-20261122065653-wec-lapcount",
+  "date": "2026-11-22T06:56:53.214Z",
+  "appVersion": "0.9.0",
+  "command": "npm run validation:openwec -- 2025",
+  "model": "openwec-adapter",
+  "modelVersion": "1.1.0",
+  "component": "Lap completeness against the classification",
+  "question": "Does the lap data APEX reads from OpenWEC hold every lap the classification says each car completed, once?",
+  "reference": "The classification (laps completed) of the same races, a separately published OpenWEC resource",
+  "method": "Distinct lap numbers per car in the per-car lap data, transformed by openwec-adapter@1.1.0, against laps_completed.",
+  "rule": "≥ 98 % of cars have exactly as many distinct laps as the classification.",
+  "justification": "Stint lengths, driving times and pit-stop counts are counted from the laps; a missing or extra lap changes them. The margin allows a few cars whose laps the classification counts differently.",
+  "result": "PASSED",
+  "dataset": {
+   "description": "WEC 2025 races from OpenWEC’s public endpoints: 8 races, 314 cars, 67924 laps. API data (unofficial provider, upstream not published), not a timing file.",
+   "sessions": [
+    {
+     "key": 752,
+     "label": "2025 LOSAIL Race"
+    },
+    {
+     "key": 762,
+     "label": "2025 IMOLA Race"
+    },
+    {
+     "key": 772,
+     "label": "2025 SPA FRANCORCHAMPS Race"
+    },
+    {
+     "key": 789,
+     "label": "2025 LE MANS Race"
+    },
+    {
+     "key": 799,
+     "label": "2025 SAO PAULO Race"
+    },
+    {
+     "key": 809,
+     "label": "2025 CIRCUIT OF THE AMERICAS Race"
+    },
+    {
+     "key": 819,
+     "label": "2025 FUJI SPEEDWAY Race"
+    },
+    {
+     "key": 829,
+     "label": "2025 BAHRAIN INTERNATIONAL CIRCUIT Race"
+    }
+   ],
+   "responses": 339,
+   "sha256": "f1db621670974ece3e24ce38145616f3729fbd9ff9df37761287a0c4d9996506"
+  },
+  "scope": "WEC 2025, races only.",
+  "metrics": {
+   "cars": 314,
+   "matching": 314,
+   "share": 1,
+   "mismatches": []
+  },
+  "limitations": [
+   "Laps and classification come from the same provider; agreement shows consistency, not that the provider copied the official timing correctly.",
+   "Practice, qualifying and other seasons are not covered."
+  ]
+ },
+ {
+  "id": "real-20261122065653-wec-totaltime",
+  "date": "2026-11-22T06:56:53.214Z",
+  "appVersion": "0.9.0",
+  "command": "npm run validation:openwec -- 2025",
+  "model": "openwec-adapter",
+  "modelVersion": "1.1.0",
+  "component": "Lap times against the classified race time",
+  "question": "Do the lap times of each classified car add up to its classified race time?",
+  "reference": "The classification (total time) of the same races, a separately published OpenWEC resource",
+  "method": "Sum of the lap times of each distinct lap, for classified cars whose lap count matches, minus total_time_s.",
+  "rule": "|difference| ≤ 1 s for ≥ 95 % of those cars.",
+  "justification": "Lap times that do not add up to the race time mean laps are missing, duplicated or mis-timed, which would bias pace, stint and pit analyses. 1 s covers rounding of three-decimal lap times over a race; the share leaves room for time penalties added to classified times.",
+  "result": "FAILED",
+  "dataset": {
+   "description": "WEC 2025 races from OpenWEC’s public endpoints: 8 races, 314 cars, 67924 laps. API data (unofficial provider, upstream not published), not a timing file.",
+   "sessions": [
+    {
+     "key": 752,
+     "label": "2025 LOSAIL Race"
+    },
+    {
+     "key": 762,
+     "label": "2025 IMOLA Race"
+    },
+    {
+     "key": 772,
+     "label": "2025 SPA FRANCORCHAMPS Race"
+    },
+    {
+     "key": 789,
+     "label": "2025 LE MANS Race"
+    },
+    {
+     "key": 799,
+     "label": "2025 SAO PAULO Race"
+    },
+    {
+     "key": 809,
+     "label": "2025 CIRCUIT OF THE AMERICAS Race"
+    },
+    {
+     "key": 819,
+     "label": "2025 FUJI SPEEDWAY Race"
+    },
+    {
+     "key": 829,
+     "label": "2025 BAHRAIN INTERNATIONAL CIRCUIT Race"
+    }
+   ],
+   "responses": 339,
+   "sha256": "f1db621670974ece3e24ce38145616f3729fbd9ff9df37761287a0c4d9996506"
+  },
+  "scope": "WEC 2025, classified cars whose lap count matches.",
+  "metrics": {
+   "cars": 277,
+   "within": 251,
+   "share": 0.9061371841155235,
+   "maxAbs": 10699.441000000024,
+   "p90Abs": 5.820766091346741e-11,
+   "outside": [
+    "LOSAIL #60: -10699.441 s",
+    "IMOLA #50: -45.000 s",
+    "IMOLA #61: -5.000 s",
+    "SPA FRANCORCHAMPS #83: -5225.874 s",
+    "LE MANS #93: -5.000 s",
+    "LE MANS #15: -4504.298 s",
+    "SAO PAULO #60: -40.000 s",
+    "CIRCUIT OF THE AMERICAS #5: -5.000 s",
+    "CIRCUIT OF THE AMERICAS #15: -45.000 s",
+    "CIRCUIT OF THE AMERICAS #36: -5.000 s",
+    "CIRCUIT OF THE AMERICAS #54: -5.000 s",
+    "CIRCUIT OF THE AMERICAS #88: -10.000 s",
+    "CIRCUIT OF THE AMERICAS #31: -45.000 s",
+    "CIRCUIT OF THE AMERICAS #78: -45.000 s",
+    "CIRCUIT OF THE AMERICAS #61: -45.000 s",
+    "FUJI SPEEDWAY #94: -53.000 s",
+    "FUJI SPEEDWAY #50: -58.000 s",
+    "FUJI SPEEDWAY #51: -53.000 s",
+    "FUJI SPEEDWAY #21: -5.000 s",
+    "FUJI SPEEDWAY #54: -5.000 s"
+   ]
+  },
+  "limitations": [
+   "Same provider for laps and classification.",
+   "Cars with a lap-count mismatch are left out here (they fail the previous check)."
+  ]
+ },
+ {
+  "id": "real-20261122065653-wec-stints",
+  "date": "2026-11-22T06:56:53.214Z",
+  "appVersion": "0.9.0",
+  "command": "npm run validation:openwec -- 2025",
+  "model": "wec-stints",
+  "modelVersion": "1.0.0",
+  "component": "Stint boundaries against OpenWEC’s segmentation",
+  "question": "Does APEX split each car’s race into the same stints as OpenWEC does from the same laps?",
+  "reference": "OpenWEC /stints for the same sessions (its own segmentation of the same lap data; not independent)",
+  "method": "Each OpenWEC stint counts as matched when an APEX stint of the same car has the same first and last lap.",
+  "rule": "≥ 95 % of OpenWEC stints matched exactly.",
+  "justification": "Stint tables, driving times and stint pace depend on where stints start and end; two readings of pit-lane crossings and driver changes should agree on almost every stint.",
+  "result": "PASSED",
+  "dataset": {
+   "description": "WEC 2025 races from OpenWEC’s public endpoints: 8 races, 314 cars, 67924 laps. API data (unofficial provider, upstream not published), not a timing file.",
+   "sessions": [
+    {
+     "key": 752,
+     "label": "2025 LOSAIL Race"
+    },
+    {
+     "key": 762,
+     "label": "2025 IMOLA Race"
+    },
+    {
+     "key": 772,
+     "label": "2025 SPA FRANCORCHAMPS Race"
+    },
+    {
+     "key": 789,
+     "label": "2025 LE MANS Race"
+    },
+    {
+     "key": 799,
+     "label": "2025 SAO PAULO Race"
+    },
+    {
+     "key": 809,
+     "label": "2025 CIRCUIT OF THE AMERICAS Race"
+    },
+    {
+     "key": 819,
+     "label": "2025 FUJI SPEEDWAY Race"
+    },
+    {
+     "key": 829,
+     "label": "2025 BAHRAIN INTERNATIONAL CIRCUIT Race"
+    }
+   ],
+   "responses": 339,
+   "sha256": "f1db621670974ece3e24ce38145616f3729fbd9ff9df37761287a0c4d9996506"
+  },
+  "scope": "WEC 2025, races with OpenWEC stints.",
+  "metrics": {
+   "stints": 4330,
+   "matched": 4330,
+   "share": 1,
+   "examples": []
+  },
+  "limitations": [
+   "OpenWEC segments the same laps, so agreement is consistency between two methods, not a check against an independent truth.",
+   "Definitions may differ (driver changes, drive-throughs, the final stint)."
+  ]
  },
  {
   "id": "real-20261122103521-f1sources-impl",

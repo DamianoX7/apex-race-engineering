@@ -76,7 +76,8 @@ not enabled on any public deployment.
 in this document ([OPENWEC-PROVIDER.md](OPENWEC-PROVIDER.md#openwecs-terms)). Computed results may be published with
 attribution, and raw responses may not. Laps, stints and race control are for the key holder's own analysis, so OpenWEC
 stays out of every public build. This release still includes no figure computed from OpenWEC data, and the model statuses in section 2
-have not changed. The terms do not cover Al Kamel Systems' rights to the source data. This document mentions one result
+have not changed. (Update, 2026-12-02: the owner published those figures with the attribution; `openwec-adapter` is
+VALIDATION FAILED and `wec-stints` VALIDATED WITH LIMITATIONS again; see [CHANGELOG.md](../CHANGELOG.md).) The terms do not cover Al Kamel Systems' rights to the source data. This document mentions one result
 from OpenWEC data, the failed check in section 2:
 
 > Timing data via the OpenWEC API (openwec.com). Source data: Al Kamel Systems public timing exports.

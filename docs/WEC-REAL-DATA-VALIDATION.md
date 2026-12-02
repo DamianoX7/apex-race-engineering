@@ -3,7 +3,7 @@
 | Item | Status |
 | --- | --- |
 | Validation with a genuine WEC timing file | **NOT PERFORMED** (0.7 to 1.0): no genuine file available (the project owner confirmed on 2026-11-20 that none can be provided) |
-| WEC lap data from an API | None in this release. OpenWEC's laps are for the API key holder's own analysis; results computed from them may be published since 2026-12-01 ([OPENWEC-PROVIDER.md](OPENWEC-PROVIDER.md)) |
+| WEC lap data from an API | OpenWEC, WEC 2025 races (API data, not a timing file): results computed in 0.8–0.9, published since 2026-12-02 with the attribution ([OPENWEC-PROVIDER.md](OPENWEC-PROVIDER.md)) |
 | Recording procedure (`npm run validation:wec`) | IMPLEMENTED, TESTED (synthetic file, recorded as a software check) |
 | WEC lap-level historical analysis (§5.2) | NOT IMPLEMENTED: needs genuine timing data |
 | WEC timing parser model (`wec-timing-parser`) | DATA NOT AVAILABLE |
@@ -13,7 +13,9 @@
 No genuine timing file was obtained, and none was downloaded by bypassing a login, paywall, access control or provider
 restriction (the official timing site needs a login and Turnstile). Synthetic files are used for software tests only
 and are never described as real-data validation. OpenWEC's written terms (2026-12-01) allow results
-computed from its laps to be published with attribution, but this release has none ([DATA-SOURCES.md](DATA-SOURCES.md)). WEC race analytics
+computed from its laps to be published with attribution; the results of 0.8–0.9 are published since 2026-12-02
+([OPENWEC-RACE-TIME-INVESTIGATION.md](OPENWEC-RACE-TIME-INVESTIGATION.md)). They are API data and do not stand in for a
+genuine timing file. WEC race analytics
 have no independent reference. When a genuine file becomes available, the procedure below applies unchanged.
 
 ## Why nothing was performed

@@ -30,7 +30,7 @@ choosing one ([source comparison](ALGORITHMS.md#source-comparison-source-compari
 | Wikipedia | Secondary source compiled by editors | CC BY-SA attribution and share-alike ([DATA_ATTRIBUTION.md](../DATA_ATTRIBUTION.md)) | The snapshot (CC BY-SA 4.0) | Real data, shown on the WEC pages; extraction covered by `scripts/wiki.test.ts`; not compared with official classifications |
 | WEC timing files | The official timekeeper's export, when genuine | The user's own access | A synthetic file only | No: no genuine file has been available |
 | FastF1 | Open-source library; its data needs an F1TV subscription | MIT notice for its code | A synthetic export only | No: the project has no F1TV subscription |
-| OpenWEC | Unofficial; its data comes from Al Kamel Systems' public timing exports, and it is not affiliated with Al Kamel Systems, the ACO, the FIA or IMSA | Yes: exact wording in [DATA_ATTRIBUTION.md](../DATA_ATTRIBUTION.md#other-sources) | Nothing | None in 1.0 (development versions 0.8–0.9 used it; that evidence stays private) |
+| OpenWEC | Unofficial; its data comes from Al Kamel Systems' public timing exports, and it is not affiliated with Al Kamel Systems, the ACO, the FIA or IMSA | Yes: exact wording in [DATA_ATTRIBUTION.md](../DATA_ATTRIBUTION.md#other-sources) | Computed validation results (since 2026-12-02) | Yes, as API data: lap completeness and stint boundaries consistent, race-time sums failed ([OPENWEC-RACE-TIME-INVESTIGATION.md](OPENWEC-RACE-TIME-INVESTIGATION.md)) |
 
 ## OpenF1
 
@@ -147,7 +147,9 @@ reserved. No use, copying or distribution without a separate written agreement."
 Access to the API is permission to use the service. OpenWEC says it cannot grant rights to the source data, and Al Kamel
 Systems' own terms have not been found.
 
-The default build makes no OpenWEC requests, and this release includes no OpenWEC data and no result computed from it.
+The default build makes no OpenWEC requests and includes no OpenWEC data. Since 2026-12-02 it includes results computed
+from OpenWEC data during development (0.8–0.9), with the attribution: the validation records of `openwec-adapter` and
+`wec-stints` and the race-time investigation ([OPENWEC-RACE-TIME-INVESTIGATION.md](OPENWEC-RACE-TIME-INVESTIGATION.md)).
 
 ## When a source is unavailable
 

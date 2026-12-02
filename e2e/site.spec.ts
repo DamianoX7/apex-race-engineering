@@ -103,6 +103,7 @@ test('phone width and Korean: the main pages fit, and the notice is translated',
 });
 
 test('the built files hold the policy and no OpenWEC client, key or F1-only page', () => {
+  test.skip(!!process.env.APEX_SITE_URL, 'reads the local build');
   const dir = new URL('../dist-site/', import.meta.url).pathname, html = readFileSync(`${dir}index.html`, 'utf8').replaceAll('&#39;', "'");
   expect(html).toContain("connect-src 'self'; object-src 'none'");
   expect(html.indexOf('Content-Security-Policy')).toBeLessThan(html.indexOf('<script'));

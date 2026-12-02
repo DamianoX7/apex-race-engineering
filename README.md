@@ -143,8 +143,8 @@ The measured figures behind these results come from OpenF1 data and are withheld
 ([DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md#withheld-from-the-public-copy)); the statuses, pass rules and methods are
 unchanged.
 
-Of the nineteen models, one is VERIFIED, three are VALIDATED WITH LIMITATIONS, two FAILED, six are NOT VALIDATED
-(implementation tests only) and seven are DATA NOT AVAILABLE (no usable independent reference). Unit tests are never
+Of the nineteen models, one is VERIFIED, four are VALIDATED WITH LIMITATIONS, three FAILED, six are NOT VALIDATED
+(implementation tests only) and five are DATA NOT AVAILABLE (no usable independent reference). Unit tests are never
 counted as validation. Generated from the code: [docs/MODEL-VALIDATION-REPORT.md](docs/MODEL-VALIDATION-REPORT.md);
 narrative: [docs/VALIDATION-AND-FAILURES.md](docs/VALIDATION-AND-FAILURES.md).
 

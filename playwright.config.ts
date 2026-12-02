@@ -7,7 +7,9 @@ import { defineConfig, devices } from '@playwright/test';
 // synthetic OpenWEC answers only. Off unless that script sets APEX_E2E_OPENWEC.
 const openwecBuild = process.env.APEX_E2E_OPENWEC === '1';
 // The public website (npm run e2e:site): served from dist-site under the path GitHub Pages uses. Off unless APEX_E2E_SITE is set.
-const siteBuild = process.env.APEX_E2E_SITE === '1', siteUrl = 'http://127.0.0.1:4176/apex-race-engineering/';
+// APEX_SITE_URL tests the deployed website at that address instead, without local servers (site.yml, after deploying).
+const remoteSite = process.env.APEX_SITE_URL;
+const siteBuild = process.env.APEX_E2E_SITE === '1' || !!remoteSite, siteUrl = remoteSite ?? 'http://127.0.0.1:4176/apex-race-engineering/';
 const browsers = [['chromium', devices['Desktop Chrome']], ['firefox', devices['Desktop Firefox']], ['webkit', devices['Desktop Safari']]] as const;
 
 export default defineConfig({
@@ -17,7 +19,7 @@ export default defineConfig({
   workers: 3,
   reporter: [['list'], ['json', { outputFile: 'e2e-results/results.json' }]],
   use: { baseURL: 'http://127.0.0.1:4173/', acceptDownloads: true },
-  webServer: [
+  webServer: remoteSite ? [] : [
     { command: 'npx vite preview --host 127.0.0.1 --port 4173 --strictPort', url: 'http://127.0.0.1:4173/', reuseExistingServer: true },
     // Optional cloud server for cloud.spec.ts: in-memory database, so every run starts empty.
     { command: 'node server/index.ts', url: 'http://127.0.0.1:8788/api/health', reuseExistingServer: false, env: { PORT: '8788', APEX_DB: ':memory:', APEX_ALLOWED_ORIGINS: 'http://127.0.0.1:4173' } },

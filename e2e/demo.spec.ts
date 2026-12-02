@@ -31,7 +31,7 @@ test('WEC demonstration (section 3): synthetic file, stints, distribution, pit s
   await expect(page.getByText('REPRODUCIBLE', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('VALIDATED USER DATA').first()).toBeVisible();
   await expect(page.getByText(/synthetic-timing\.csv · e3f535b5d0b0/).first()).toBeVisible();
-  for (const m of [/WEC timing parser and validation\s+1\.1\.0\s+DATA NOT AVAILABLE/, /WEC stint segmentation\s+1\.0\.0\s+DATA NOT AVAILABLE/]) await expect(page.getByRole('row', { name: m })).toBeVisible();
+  for (const m of [/WEC timing parser and validation\s+1\.1\.0\s+DATA NOT AVAILABLE/, /WEC stint segmentation\s+1\.0\.0\s+VALIDATED WITH LIMITATIONS/]) await expect(page.getByRole('row', { name: m })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

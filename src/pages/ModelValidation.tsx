@@ -11,7 +11,8 @@ import { useReports } from '../data/reports.ts';
 import { CHANNELS, SOURCE_REGISTRY, VEHICLE_DYNAMICS_INPUTS } from '../data/sources/registry.ts';
 import runsJson from '../data/validation-runs.json';
 import publicJson from '../data/real-validation-public.json';
-import { changesSince, type PublicRecord, type RealRecord, type ValidationRun } from '../data/validationRuns.ts';
+import { changesSince, isOpenWecRecord, type PublicRecord, type RealRecord, type ValidationRun } from '../data/validationRuns.ts';
+import { OPENWEC_ATTRIBUTION } from '../data/wec/openwecInfo.ts';
 import { wec } from '../data/wec/dataset.ts';
 import { date } from '../lib/format.ts';
 import { SITE } from '../lib/site.ts';
@@ -38,6 +39,9 @@ function recordSummary(r: PublicRecord & Partial<RealRecord>): string {
   if (r.model === 'source-comparison' && 'identical' in m) return tx('{0} of {1} lap rows identical to the independent implementation', { 0: m.identical, 1: m.rows });
   if (r.model === 'source-comparison' && 'bothTimed' in m) return tx('{0} of {1} laps timed by both providers agree within 0.0005 s ({2} %)', { 0: m.agree, 1: m.bothTimed, 2: f((m.share as number) * 100, 1) });
   if (r.model === 'pit-stops-f1') return tx('{0} matched stops, {1} % within 0.1 s, largest {2} s', { 0: m.matched, 1: f((m.withinShare as number) * 100, 0), 2: f((m.difference as M).max) });
+  if (r.model === 'openwec-adapter' && 'matching' in m) return tx('{0} of {1} cars have the classified lap count ({2} %)', { 0: m.matching, 1: m.cars, 2: f((m.share as number) * 100, 1) });
+  if (r.model === 'openwec-adapter' && 'within' in m) return tx('{0} of {1} cars within 1 s of the classified race time ({2} %)', { 0: m.within, 1: m.cars, 2: f((m.share as number) * 100, 1) });
+  if (r.model === 'wec-stints') return tx('{0} of {1} OpenWEC stints matched exactly ({2} %)', { 0: m.matched, 1: m.stints, 2: f((m.share as number) * 100, 1) });
   if (r.model === 'lap-statistics') return tx('{0} values on {1} lap sets; largest difference {2}', { 0: m.values, 1: m.sets, 2: f(m.maxAbsDifference) });
   return JSON.stringify(m).slice(0, 200);
 }
@@ -143,6 +147,7 @@ function Real({ selected }: { selected: string | null }) {
             { key: 's', label: tx('Error metrics'), render: x => <span className="whitespace-normal">{recordSummary(x)}</span>, className: 'min-w-[220px]' },
           ]} />
         <p className="px-3 py-2 text-[11px] text-muted">{tx('Each record compares a model with an independent reference on real data, under a pass rule fixed before the run. Records are appended by scripts/validate-real.ts and never rewritten; the raw data stays in the local cache, identified by its SHA-256.')}</p>
+        {rows.some(isOpenWecRecord) && <p className="px-3 pb-2 text-[11px] text-muted">{tx('Records made from OpenWEC data:')} {OPENWEC_ATTRIBUTION}</p>}
       </Panel>
       {r && (
         <Panel title={`${tx(r.component)} · ${r.result}`}>
@@ -152,8 +157,9 @@ function Real({ selected }: { selected: string | null }) {
             {r.limitations && r.dataset && r.metrics ? <>
               <dt className="label">{tx('Limitations')}</dt><dd><ul className="list-disc pl-4">{r.limitations.map(l => <li key={l}>{tn(l)}</li>)}</ul></dd>
               <dt className="label">{tx('Dataset')}</dt><dd>{tn(r.dataset.description)}<div className="text-muted">{r.dataset.sessions.map(s => s.label).join(' · ')}</div><div className="num break-all text-[11px] text-muted">{tx('{0} responses · SHA-256 {1}', { 0: r.dataset.responses, 1: r.dataset.sha256 })}</div></dd>
-              <dt className="label">{tx('Reproduce')}</dt><dd className="num">{r.command} · {tx('commit {0}', { 0: r.commit })} · APEX {r.appVersion}</dd>
+              <dt className="label">{tx('Reproduce')}</dt><dd className="num">{r.command}{r.commit && ` · ${tx('commit {0}', { 0: r.commit })}`} · APEX {r.appVersion}</dd>
               <dt className="label">{tx('All metrics')}</dt><dd><details><summary className="cursor-pointer text-cyan">{tx('Show')}</summary><pre className="max-h-80 overflow-auto whitespace-pre-wrap break-all text-[10px]">{JSON.stringify(r.metrics, null, 1)}</pre></details></dd>
+              {isOpenWecRecord(r) && <><dt className="label">{tx('Source')}</dt><dd>{OPENWEC_ATTRIBUTION}</dd></>}
             </> : <>
               <dt className="label">{tx('Dataset, scope and metrics')}</dt><dd>{tx(WITHHELD)}</dd>
               <dt className="label">{tx('Reproduce')}</dt><dd className="num">{r.command} · APEX {r.appVersion}</dd>

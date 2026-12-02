@@ -5,8 +5,8 @@ What APEX cannot do, or does only partly. Each limitation is also shown in the a
 ## Data
 
 - **No WEC lap data from a real source.** No genuine timing export has been available. OpenWEC, the only API with
-  WEC laps, keeps them for the API key holder's own analysis, so the default build leaves it out; this release has no
-  result computed from its data. WEC classifications come from a Wikipedia snapshot; WEC lap,
+  WEC laps, keeps them for the API key holder's own analysis, so the default build leaves it out; only validation results computed from its data in 0.8–0.9
+  are published (2026-12-02, with its attribution). WEC classifications come from a Wikipedia snapshot; WEC lap,
   stint and pit analyses run on files the user imports and are demonstrated with labelled synthetic files.
 - **No WEC telemetry** exists in any public source; WEC telemetry, corner and driver-style views say so.
 - **OpenF1 free tier:** historical data only, 3 requests per second and 30 per minute; during a live F1 session (from

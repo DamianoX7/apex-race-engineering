@@ -83,7 +83,7 @@ follows for using APEX: [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md#formula-1s-g
 | [MultiViewer](https://multiviewer.app) (corner positions, pit-loss estimates) | Nothing stored; read at run time | No API terms published; the site describes its data use as non-commercial fair use |
 | WEC timing files (Al Kamel "Analysis" CSV) | A synthetic file only; a user's own files stay in their browser | The user's own access; APEX never fetches them |
 | [FastF1](https://github.com/theOehrly/Fast-F1) | A synthetic export only | Code MIT; its data needs an F1TV subscription and is not included |
-| [OpenWEC](https://openwec.com) | Nothing: no data, results or responses | Written terms (2026-12-01): computed results may be published with attribution, raw responses may not; laps, stints and race control are for the key holder's own analysis. OpenWEC says it cannot grant rights to the source data, which comes from Al Kamel Systems' public timing exports ([docs/OPENWEC-PROVIDER.md](docs/OPENWEC-PROVIDER.md)) |
+| [OpenWEC](https://openwec.com) | Computed validation results only (2026-12-02): the records of two models and the race-time investigation; no data or responses | Written terms (2026-12-01): computed results may be published with attribution, raw responses may not; laps, stints and race control are for the key holder's own analysis. OpenWEC says it cannot grant rights to the source data, which comes from Al Kamel Systems' public timing exports ([docs/OPENWEC-PROVIDER.md](docs/OPENWEC-PROVIDER.md)) |
 
 Wherever OpenWEC data, or a result computed from it, appears (the app, its reports, or anything published later),
 this attribution goes with it, word for word:

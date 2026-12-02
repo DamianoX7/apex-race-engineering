@@ -1,5 +1,6 @@
 # Deploys the public website (npm run build:site: no F1 data, docs/PUBLIC-SITE.md) to GitHub Pages. It is started by hand
-# only, runs only in the public repository, and deploys exactly the files its tests have just passed on.
+# only, runs only in the public repository, and deploys exactly the files its tests have just passed on. Afterwards the
+# same website tests run against the live address in Chromium, Firefox and WebKit.
 name: Website
 on: workflow_dispatch
 permissions:
@@ -37,6 +38,22 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+  live-check:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: The live website (fail on any request to another address)
+        run: APEX_SITE_URL=${{ needs.deploy.outputs.page_url }} npx playwright test --project=site-chromium --project=site-firefox --project=site-webkit

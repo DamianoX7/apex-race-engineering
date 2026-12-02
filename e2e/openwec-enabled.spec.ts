@@ -53,7 +53,7 @@ test('OpenWEC: a session loads with progress into the WEC analysis, with its pro
   await expect(page.getByText('openwec:wec/2025/104/900')).toBeVisible();
   await expect(page.getByText(/Invalid pit-stop records: pit_time_s values below 10 s/)).toBeVisible(); // OpenWEC's 1 s pit times are left out
   await expect(page.getByRole('table', { name: 'Time lost per pit stop' })).toContainText('60.0 s'); // 110 + 150 − 2 × 100
-  await expect(page.getByText(OPENWEC_ATTRIBUTION)).toHaveCount(2); // in the OpenWEC panel and next to the loaded session
+  await expect(page.getByText(OPENWEC_ATTRIBUTION, { exact: true })).toHaveCount(2); // in the OpenWEC panel and next to the loaded session
   await page.getByRole('button', { name: 'Check' }).click();
   const table = page.getByRole('table', { name: 'OpenWEC data availability' });
   await expect(table.getByRole('row', { name: /Lap timing and sector data, per car/ })).toContainText('AVAILABLE');
