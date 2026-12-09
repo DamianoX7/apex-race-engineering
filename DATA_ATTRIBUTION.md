@@ -20,7 +20,7 @@ licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Provider details and
 
 ## Withheld from the public copy
 
-OpenF1's licence for its data is not confirmed, Jolpica's data is for non-commercial use, and Formula 1 claims rights
+OpenF1's data is under CC BY-NC-SA 4.0, Jolpica's data is for non-commercial use, and Formula 1 claims rights
 in its results and timing data (all below). So this copy contains none of their data, and no measured figure or
 screenshot made from it. It leaves out:
 
@@ -56,13 +56,18 @@ screenshot made from it (above).
 - **Jolpica F1.** Its [TERMS.md](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md) states: "The data is licensed
   under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)." Attribution:
   "Contains data derived from Jolpica F1 (github.com/jolpica/jolpica-f1), licensed under CC BY-NC-SA 4.0."
-- **OpenF1: licence scope unverified.** The footer of [openf1.org](https://openf1.org) reads "© OpenF1. Licensed under
-  CC BY-NC-SA 4.0.", and the same licence is the LICENSE of OpenF1's GitHub repository, which holds its code. Neither
-  says whether the licence covers the data the API serves. The site also says the project "does not claim ownership of
-  Formula 1 data" and that its data "is intended solely for non-commercial analysis and fan engagement"; its FAQ says
-  credits are not required. APEX therefore treats OpenF1 data, and what it derives from it, as non-commercial,
-  attributed and share-alike, but cannot state which licence, if any, applies to the data, the derived metrics or the
-  screenshots. Attribution used anyway: "Contains data derived from OpenF1 (openf1.org)."
+  Written permission: the jolpica-f1 team answered APEX's request by e-mail (recorded here on 2026-12-05): use on a
+  portfolio website is fine and counts as non-commercial, under its standard terms for free use (no paid plans,
+  donations without perks, revenue under 50 USD a month, its caching and versioned User-Agent conventions, no link to
+  real-money gambling, attribution, and a commercial licence if anything changes). The app credits it next to its data
+  in the wording the team suggested: "F1 data provided by jolpica-f1".
+- **OpenF1: written permission (e-mail, 2026-12-09).** OpenF1 confirmed in writing that APEX may make its historical
+  race-analysis features public, including as a developer portfolio shown to freelance clients, with no paid plan or
+  separate licence. Its free historical API allows 3 requests/s and 30/min (APEX paces to exactly that), and fetching
+  from visitors' browsers is fine. CC BY-NC-SA 4.0 applies to OpenF1's licensed material and adapted datasets;
+  displaying statistics, charts and original analyses derived from the data does not put the whole application under
+  that licence. OpenF1 approved this attribution: "Contains data derived from OpenF1 (openf1.org)." This permission
+  covers OpenF1 only, not Formula 1's own rights (below).
 
 Because this F1 data is limited to non-commercial use, the app and the results it derives from it are for
 non-commercial use, whatever the code licence allows. Terms read on 2026-11-27 and again on 2026-12-01. OpenF1's FAQ

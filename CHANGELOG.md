@@ -10,6 +10,10 @@ development repository; this file summarises what each version added.
   within 1 s, stint boundaries 4,330 of 4,330) and the race-time investigation, with computed differences only. The
   model statuses return to what that evidence shows: `openwec-adapter` VALIDATION FAILED, `wec-stints` VALIDATED WITH
   LIMITATIONS. No OpenWEC data or response is included, and the default build still makes no OpenWEC requests.
+- **Jolpica F1's written permission (2026-12-05):** the jolpica-f1 team confirmed that use on this portfolio counts as
+  non-commercial, under its standard terms ([DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md#openf1-and-jolpica-f1)). The F1
+  pages' source notes for Jolpica now read "F1 data provided by jolpica-f1", the wording the team suggested. The public
+  website still loads no F1 data: Formula 1's own permission is a separate question.
 
 ## 1.0.0 — portfolio release
 

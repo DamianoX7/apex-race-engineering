@@ -71,7 +71,9 @@ choosing one ([source comparison](ALGORITHMS.md#source-comparison-source-compari
   ignores it (both tested on 2026-12-01 against a local server). The validation scripts send their own.
 - **Terms:** "The API is freely available for non-commercial use." and "The data is licensed under Creative Commons
   Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)." Commercial use needs its agreement; the
-  terms give the contact address ([TERMS.md](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md)).
+  terms give the contact address ([TERMS.md](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md)). The jolpica-f1
+  team confirmed by e-mail (2026-12-05) that use on this portfolio counts as non-commercial, under its standard terms
+  ([DATA_ATTRIBUTION.md](../DATA_ATTRIBUTION.md#openf1-and-jolpica-f1)).
 
 ## MultiViewer
 

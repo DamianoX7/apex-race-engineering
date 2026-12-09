@@ -14,7 +14,7 @@ export const SOURCE_REGISTRY: SourceEntry[] = [
     access: 'Public REST API over HTTPS (api.openf1.org), called from the browser', auth: 'None for historical data (free tier); live data needs a paid account and is not used',
     format: 'JSON', retrieval: 'When an analysis runs; reports store the exact responses as snapshots with their retrieval time',
     limitations: ['Unofficial; not associated with Formula 1', 'Car data sampled irregularly, about 3.7 Hz; the brake channel is on/off only', 'Free tier: 3 requests/s and 30/min per address; historical sessions only', 'Classifications are provisional live-timing results'],
-    licence: 'Not confirmed: openf1.org states CC BY-NC-SA 4.0 for the site and project, not explicitly for the API data; redistribution of the data is not confirmed. Non-commercial use only, credit not required; unofficial. Source: OpenF1 (openf1.org)',
+    licence: 'Written permission from OpenF1 (e-mail, 2026-12-09): historical race-analysis features may be public, portfolio use included, no paid plan or separate licence. CC BY-NC-SA 4.0 applies to the material OpenF1 licenses and adapted datasets; statistics, charts and original analyses derived from the data do not put the app under it. Unofficial. Source: OpenF1 (openf1.org)',
   },
   {
     id: 'jolpica', name: 'Jolpica F1 (Ergast-compatible)', championship: 'f1',

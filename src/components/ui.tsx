@@ -64,7 +64,7 @@ export function SourceNote({ source, detail }: { source: SourceId; detail?: stri
   const s = SOURCES[source];
   return (
     <p className="mt-2 text-[11px] text-muted">
-      {tx('Source:')} <a className="underline decoration-line underline-offset-2 hover:text-text" href={s.url} target="_blank" rel="noreferrer">{tn(s.name)}</a>
+      {!s.credit && `${tx('Source:')} `}<a className="underline decoration-line underline-offset-2 hover:text-text" href={s.url} target="_blank" rel="noreferrer">{s.credit ?? tn(s.name)}</a>
       {detail ? ` · ${detail}` : ''}
     </p>
   );

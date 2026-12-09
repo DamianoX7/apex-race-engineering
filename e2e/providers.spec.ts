@@ -49,6 +49,8 @@ test('provider data cannot inject script: a javascript: link from an API is neve
   await page.goto('#/f1?tab=drivers&season=2026');
   const link = page.getByRole('link', { name: 'Evil Link' });
   await expect(link).toBeVisible();
+  // Jolpica data carries the attribution the jolpica-f1 team asked for (e-mail, 2026-12-05).
+  await expect(page.getByRole('link', { name: 'F1 data provided by jolpica-f1', exact: true })).toHaveAttribute('href', 'https://github.com/jolpica/jolpica-f1');
   // React 19 replaces it with "javascript:throw new Error('React has blocked a javascript: URL…')".
   expect(await link.getAttribute('href')).not.toContain('document.title');
   const title = await page.title();
